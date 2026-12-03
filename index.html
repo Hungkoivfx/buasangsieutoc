@@ -1,490 +1,354 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bữa sáng siêu tốc</title>
+<style>
+  .dish-picker {
+    border: 1px solid #e3e9e4;
+    border-radius: 16px;
+    background: #fff;
+    overflow: hidden;
+  }
 
-  <style>
-    :root {
-      --green: #176b45;
-      --green-dark: #105235;
-      --green-light: #eef7f0;
-      --orange: #ed8b35;
-      --ink: #202a24;
-      --muted: #758078;
-      --line: #e6ebe7;
-      --page: #f5f7f4;
+  .picker-toggle {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border: 0;
+    background: white;
+    color: #202a24;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .picker-toggle strong {
+    display: block;
+    font-size: 15px;
+  }
+
+  .picker-toggle small {
+    display: block;
+    margin-top: 4px;
+    color: #758078;
+    font-size: 12px;
+  }
+
+  .picker-arrow {
+    color: #176b45;
+    font-size: 20px;
+    transition: transform .2s;
+  }
+
+  .dish-picker.open .picker-arrow {
+    transform: rotate(180deg);
+  }
+
+  .picker-content {
+    display: none;
+    padding: 0 14px 14px;
+  }
+
+  .dish-picker.open .picker-content {
+    display: block;
+  }
+
+  .dish-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .dish-option {
+    position: relative;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #e5eae6;
+    border-radius: 13px;
+    background: #fff;
+    color: #202a24;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .dish-option.selected {
+    border: 2px solid #176b45;
+    padding: 7px;
+    background: #f0f7f2;
+  }
+
+  .dish-picture {
+    display: grid;
+    aspect-ratio: 1 / 1;
+    place-items: center;
+    border-radius: 9px;
+    background: #f5f1e9;
+    font-size: 42px;
+  }
+
+  .dish-option:nth-child(2) .dish-picture { background: #f6eee5; }
+  .dish-option:nth-child(3) .dish-picture { background: #f8f0e9; }
+  .dish-option:nth-child(4) .dish-picture { background: #f5eee8; }
+  .dish-option:nth-child(5) .dish-picture { background: #f8eee5; }
+
+  .dish-name {
+    display: block;
+    min-height: 34px;
+    margin-top: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .selected-mark {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    display: none;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border-radius: 50%;
+    background: #176b45;
+    color: #fff;
+    font-size: 13px;
+  }
+
+  .dish-option.selected .selected-mark {
+    display: grid;
+  }
+
+  .quantity-row {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    padding: 12px 0;
+    border-top: 1px solid #e8ede9;
+  }
+
+  .quantity-row.visible {
+    display: flex;
+  }
+
+  .quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .quantity-controls button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #dce5de;
+    border-radius: 10px;
+    background: white;
+    color: #176b45;
+    cursor: pointer;
+    font-size: 19px;
+  }
+
+  .quantity-value {
+    min-width: 18px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .add-dish-button {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 10px;
+    border: 0;
+    border-radius: 12px;
+    background: #ed8b35;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .add-dish-button:disabled {
+    background: #d9dfda;
+    cursor: default;
+  }
+
+  .chosen-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .chosen-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 13px;
+    border: 1px solid #e3e9e4;
+    border-radius: 12px;
+    background: white;
+    font-size: 13px;
+  }
+
+  .chosen-item button {
+    border: 0;
+    background: transparent;
+    color: #a14a3e;
+    cursor: pointer;
+    font-size: 12px;
+  }
+
+  @media (min-width: 440px) {
+    .dish-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+  }
+</style>
 
-    * { box-sizing: border-box; }
+<div class="dish-picker" id="dishPicker">
+  <button class="picker-toggle" id="pickerToggle" type="button" aria-expanded="false">
+    <span>
+      <strong>Chọn món</strong>
+      <small id="pickerSummary">Chạm để xem menu</small>
+    </span>
+    <span class="picker-arrow">⌄</span>
+  </button>
 
-    body {
-      margin: 0;
-      padding-bottom: 100px;
-      background: var(--page);
-      color: var(--ink);
-      font-family: Arial, Helvetica, sans-serif;
-    }
+  <div class="picker-content">
+    <div class="dish-grid" id="dishGrid">
+      <button class="dish-option" type="button" data-name="Bánh mì bò tiêu đen">
+        <span class="selected-mark">✓</span>
+        <span class="dish-picture">🥖</span>
+        <span class="dish-name">Bánh mì bò tiêu đen</span>
+      </button>
 
-    button, input { font: inherit; }
+      <button class="dish-option" type="button" data-name="Bánh mì heo xá xíu">
+        <span class="selected-mark">✓</span>
+        <span class="dish-picture">🥖</span>
+        <span class="dish-name">Bánh mì heo xá xíu</span>
+      </button>
 
-    .page {
-      width: min(100%, 560px);
-      margin: 0 auto;
-      padding: 20px 16px;
-    }
+      <button class="dish-option" type="button" data-name="Sandwich phô mai xúc xích">
+        <span class="selected-mark">✓</span>
+        <span class="dish-picture">🥪</span>
+        <span class="dish-name">Sandwich phô mai xúc xích</span>
+      </button>
 
-    .hero {
-      padding: 25px 22px;
-      border-radius: 24px;
-      background: var(--green);
-      color: #fff;
-    }
+      <button class="dish-option" type="button" data-name="Sandwich jambon phô mai">
+        <span class="selected-mark">✓</span>
+        <span class="dish-picture">🥪</span>
+        <span class="dish-name">Sandwich jambon phô mai</span>
+      </button>
 
-    .eyebrow {
-      margin: 0 0 8px;
-      color: #d7ebdd;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 29px;
-      line-height: 1.1;
-    }
-
-    .hero p:last-child {
-      margin: 11px 0 0;
-      color: #e6f2e9;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .hours {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 8px 11px;
-      border: 1px solid rgba(255, 255, 255, .25);
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .card {
-      margin-top: 16px;
-      padding: 19px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: #fff;
-      box-shadow: 0 5px 18px rgba(24, 48, 32, .035);
-    }
-
-    .section-title {
-      margin: 0 0 16px;
-      font-size: 17px;
-    }
-
-    .field { margin-top: 14px; }
-    .field:first-of-type { margin-top: 0; }
-
-    label {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .required { color: #d65a43; }
-
-    input[type="text"],
-    input[type="tel"],
-    input[type="time"] {
-      width: 100%;
-      min-height: 48px;
-      padding: 0 13px;
-      border: 1px solid #dce3dd;
-      border-radius: 12px;
-      outline: none;
-      background: #fff;
-    }
-
-    input:focus {
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(23, 107, 69, .1);
-    }
-
-    .hint {
-      margin: 7px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.45;
-    }
-
-    .menu-list {
-      display: grid;
-      gap: 10px;
-    }
-
-    .menu-item {
-      display: flex;
-      min-height: 70px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      background: #fff;
-      transition: background .15s, border-color .15s;
-    }
-
-    .menu-item.selected {
-      border-color: #80b895;
-      background: var(--green-light);
-    }
-
-    .menu-name {
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    .menu-control {
-      flex: 0 0 auto;
-    }
-
-    .add-button {
-      min-height: 38px;
-      padding: 0 14px;
-      border: 1px solid #b9d7c2;
-      border-radius: 11px;
-      background: #fff;
-      color: var(--green);
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .add-button:hover { background: #f4faf5; }
-
-    .stepper {
-      display: none;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .menu-item.selected .add-button { display: none; }
-    .menu-item.selected .stepper { display: flex; }
-
-    .step-button {
-      display: grid;
-      width: 34px;
-      height: 34px;
-      place-items: center;
-      border: 1px solid #b9d7c2;
-      border-radius: 10px;
-      background: #fff;
-      color: var(--green);
-      cursor: pointer;
-      font-size: 19px;
-      line-height: 1;
-    }
-
-    .quantity {
-      min-width: 16px;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .message {
-      display: none;
-      margin-top: 14px;
-      padding: 13px;
-      border: 1px solid #cce5d3;
-      border-radius: 12px;
-      background: var(--green-light);
-      color: var(--green-dark);
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .message.show { display: block; }
-
-    .cart-bar {
-      position: fixed;
-      z-index: 5;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      padding: 12px 16px max(12px, env(safe-area-inset-bottom));
-      border-top: 1px solid var(--line);
-      background: rgba(255, 255, 255, .97);
-      box-shadow: 0 -5px 18px rgba(24, 48, 32, .07);
-    }
-
-    .cart-inner {
-      display: flex;
-      width: min(100%, 528px);
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin: 0 auto;
-    }
-
-    .cart-copy {
-      min-width: 0;
-    }
-
-    .cart-count {
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .cart-detail {
-      overflow: hidden;
-      max-width: 270px;
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: 11px;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .continue-button {
-      min-height: 46px;
-      padding: 0 18px;
-      border: 0;
-      border-radius: 13px;
-      background: var(--orange);
-      color: white;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .continue-button:disabled {
-      background: #d8ded9;
-      cursor: default;
-    }
-
-    @media (max-width: 380px) {
-      .card { padding: 16px; }
-      .menu-item { padding: 11px; }
-      .cart-detail { max-width: 190px; }
-      .continue-button { padding: 0 14px; }
-    }
-  </style>
-</head>
-
-<body>
-  <main class="page">
-    <header class="hero">
-      <p class="eyebrow">Đặt trước · Nhận nhanh</p>
-      <h1>Bữa sáng<br />siêu tốc</h1>
-      <p>Chọn món yêu thích, đặt trước để bữa sáng của bạn luôn sẵn sàng.</p>
-      <div class="hours">◷ Đặt món từ 18:00 đến 03:00</div>
-    </header>
-
-    <form id="orderForm">
-      <section class="card">
-        <h2 class="section-title">Thông tin khách hàng</h2>
-
-        <div class="field">
-          <label for="customerName">Họ và tên <span class="required">*</span></label>
-          <input id="customerName" name="customerName" type="text"
-                 placeholder="Nhập họ và tên" autocomplete="name" required />
-        </div>
-
-        <div class="field">
-          <label for="phone">Số điện thoại <span class="required">*</span></label>
-          <input id="phone" name="phone" type="tel"
-                 placeholder="Ví dụ: 09xx xxx xxx" autocomplete="tel"
-                 inputmode="tel" pattern="[0-9+() .-]{9,16}" required />
-          <p class="hint">Dùng để thông báo khi món đã chuẩn bị xong.</p>
-        </div>
-      </section>
-
-      <section class="card" id="menuSection">
-        <h2 class="section-title">Chọn món</h2>
-        <p class="hint" style="margin: -8px 0 14px;">
-          Chạm “+ Thêm” để chọn món, sau đó điều chỉnh số lượng.
-        </p>
-
-        <div class="menu-list">
-          <article class="menu-item" data-name="Bánh mì bò tiêu đen">
-            <span class="menu-name">Bánh mì bò tiêu đen</span>
-            <div class="menu-control">
-              <button class="add-button" type="button">+ Thêm</button>
-              <div class="stepper">
-                <button class="step-button minus" type="button" aria-label="Giảm số lượng">−</button>
-                <span class="quantity">1</span>
-                <button class="step-button plus" type="button" aria-label="Tăng số lượng">+</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="menu-item" data-name="Bánh mì heo xá xíu">
-            <span class="menu-name">Bánh mì heo xá xíu</span>
-            <div class="menu-control">
-              <button class="add-button" type="button">+ Thêm</button>
-              <div class="stepper">
-                <button class="step-button minus" type="button" aria-label="Giảm số lượng">−</button>
-                <span class="quantity">1</span>
-                <button class="step-button plus" type="button" aria-label="Tăng số lượng">+</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="menu-item" data-name="Sandwich phô mai xúc xích">
-            <span class="menu-name">Sandwich phô mai xúc xích</span>
-            <div class="menu-control">
-              <button class="add-button" type="button">+ Thêm</button>
-              <div class="stepper">
-                <button class="step-button minus" type="button" aria-label="Giảm số lượng">−</button>
-                <span class="quantity">1</span>
-                <button class="step-button plus" type="button" aria-label="Tăng số lượng">+</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="menu-item" data-name="Sandwich jambon phô mai">
-            <span class="menu-name">Sandwich jambon phô mai</span>
-            <div class="menu-control">
-              <button class="add-button" type="button">+ Thêm</button>
-              <div class="stepper">
-                <button class="step-button minus" type="button" aria-label="Giảm số lượng">−</button>
-                <span class="quantity">1</span>
-                <button class="step-button plus" type="button" aria-label="Tăng số lượng">+</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="menu-item" data-name="Mỳ Ý">
-            <span class="menu-name">Mỳ Ý</span>
-            <div class="menu-control">
-              <button class="add-button" type="button">+ Thêm</button>
-              <div class="stepper">
-                <button class="step-button minus" type="button" aria-label="Giảm số lượng">−</button>
-                <span class="quantity">1</span>
-                <button class="step-button plus" type="button" aria-label="Tăng số lượng">+</button>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div id="formMessage" class="message" role="status" aria-live="polite"></div>
-      </section>
-
-      <section class="card">
-        <h2 class="section-title">Giờ nhận món</h2>
-        <div class="field">
-          <label for="pickupTime">Thời gian dự kiến nhận <span class="required">*</span></label>
-          <input id="pickupTime" name="pickupTime" type="time" required />
-          <p class="hint">Đỗ xe trước cửa, vào thanh toán và nhận món.</p>
-        </div>
-      </section>
-    </form>
-  </main>
-
-  <aside class="cart-bar" aria-label="Tóm tắt đơn hàng">
-    <div class="cart-inner">
-      <div class="cart-copy">
-        <div class="cart-count" id="cartCount">Chưa chọn món</div>
-        <div class="cart-detail" id="cartDetail">Chọn món để bắt đầu đặt hàng</div>
-      </div>
-      <button class="continue-button" id="continueButton" type="button" disabled>
-        Tiếp tục
+      <button class="dish-option" type="button" data-name="Mỳ Ý">
+        <span class="selected-mark">✓</span>
+        <span class="dish-picture">🍝</span>
+        <span class="dish-name">Mỳ Ý</span>
       </button>
     </div>
-  </aside>
 
-  <script>
-    const items = [...document.querySelectorAll(".menu-item")];
-    const cartCount = document.getElementById("cartCount");
-    const cartDetail = document.getElementById("cartDetail");
-    const continueButton = document.getElementById("continueButton");
-    const form = document.getElementById("orderForm");
-    const message = document.getElementById("formMessage");
+    <div class="quantity-row" id="quantityRow">
+      <strong id="selectedDishName">Chọn một món</strong>
 
-    function updateCart() {
-      const selected = items
-        .filter(item => item.classList.contains("selected"))
-        .map(item => ({
-          name: item.dataset.name,
-          quantity: Number(item.querySelector(".quantity").textContent)
-        }));
+      <div class="quantity-controls">
+        <button id="minusQuantity" type="button" aria-label="Giảm số lượng">−</button>
+        <span class="quantity-value" id="quantityValue">1</span>
+        <button id="plusQuantity" type="button" aria-label="Tăng số lượng">+</button>
+      </div>
+    </div>
 
-      const total = selected.reduce((sum, item) => sum + item.quantity, 0);
+    <button class="add-dish-button" id="addDishButton" type="button" disabled>
+      + Thêm món
+    </button>
+  </div>
+</div>
 
-      cartCount.textContent = total
-        ? `${total} ${total === 1 ? "món" : "món"} đã chọn`
-        : "Chưa chọn món";
+<div class="chosen-list" id="chosenList"></div>
 
-      cartDetail.textContent = selected.length
-        ? selected.map(item => `${item.name} × ${item.quantity}`).join(" · ")
-        : "Chọn món để bắt đầu đặt hàng";
+<script>
+  const picker = document.getElementById("dishPicker");
+  const toggle = document.getElementById("pickerToggle");
+  const options = [...document.querySelectorAll(".dish-option")];
+  const quantityRow = document.getElementById("quantityRow");
+  const selectedDishName = document.getElementById("selectedDishName");
+  const quantityValue = document.getElementById("quantityValue");
+  const addButton = document.getElementById("addDishButton");
+  const chosenList = document.getElementById("chosenList");
+  const pickerSummary = document.getElementById("pickerSummary");
 
-      continueButton.disabled = total === 0;
+  let selectedDish = null;
+  let quantity = 1;
+  const order = new Map();
+
+  toggle.addEventListener("click", () => {
+    const isOpen = picker.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", isOpen);
+  });
+
+  options.forEach(option => {
+    option.addEventListener("click", () => {
+      options.forEach(item => item.classList.remove("selected"));
+      option.classList.add("selected");
+
+      selectedDish = option.dataset.name;
+      quantity = order.get(selectedDish) || 1;
+
+      selectedDishName.textContent = selectedDish;
+      quantityValue.textContent = quantity;
+      quantityRow.classList.add("visible");
+      addButton.disabled = false;
+    });
+  });
+
+  document.getElementById("minusQuantity").addEventListener("click", () => {
+    quantity = Math.max(1, quantity - 1);
+    quantityValue.textContent = quantity;
+  });
+
+  document.getElementById("plusQuantity").addEventListener("click", () => {
+    quantity += 1;
+    quantityValue.textContent = quantity;
+  });
+
+  addButton.addEventListener("click", () => {
+    if (!selectedDish) return;
+
+    order.set(selectedDish, quantity);
+    renderOrder();
+
+    // Đóng menu để khách có thể tiếp tục thêm món khác.
+    picker.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    options.forEach(item => item.classList.remove("selected"));
+    selectedDish = null;
+    quantityRow.classList.remove("visible");
+    addButton.disabled = true;
+  });
+
+  function renderOrder() {
+    chosenList.innerHTML = "";
+
+    for (const [name, count] of order) {
+      const row = document.createElement("div");
+      row.className = "chosen-item";
+
+      const label = document.createElement("span");
+      label.textContent = `${name} × ${count}`;
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "Xóa";
+      remove.setAttribute("aria-label", `Xóa ${name}`);
+      remove.addEventListener("click", () => {
+        order.delete(name);
+        renderOrder();
+      });
+
+      row.append(label, remove);
+      chosenList.appendChild(row);
     }
 
-    items.forEach(item => {
-      const add = item.querySelector(".add-button");
-      const minus = item.querySelector(".minus");
-      const plus = item.querySelector(".plus");
-      const quantity = item.querySelector(".quantity");
-
-      add.addEventListener("click", () => {
-        item.classList.add("selected");
-        quantity.textContent = "1";
-        updateCart();
-      });
-
-      plus.addEventListener("click", () => {
-        quantity.textContent = Number(quantity.textContent) + 1;
-        updateCart();
-      });
-
-      minus.addEventListener("click", () => {
-        const next = Number(quantity.textContent) - 1;
-        if (next <= 0) {
-          item.classList.remove("selected");
-          quantity.textContent = "1";
-        } else {
-          quantity.textContent = next;
-        }
-        updateCart();
-      });
-    });
-
-    continueButton.addEventListener("click", () => {
-      message.classList.remove("show");
-      document.getElementById("customerName").focus();
-      document.querySelector(".page").scrollIntoView({ behavior: "smooth" });
-    });
-
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-
-      if (!form.reportValidity()) return;
-
-      const selected = items.filter(item => item.classList.contains("selected"));
-      if (selected.length === 0) {
-        message.textContent = "Vui lòng chọn ít nhất một món.";
-        message.classList.add("show");
-        document.getElementById("menuSection").scrollIntoView({ behavior: "smooth" });
-        return;
-      }
-
-      message.textContent =
-        "Thông tin đã sẵn sàng để gửi. Bản xem trước này chưa kết nối với hệ thống nhận đơn.";
-      message.classList.add("show");
-      message.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-  </script>
-</body>
-</html>
+    const total = [...order.values()].reduce((sum, count) => sum + count, 0);
+    pickerSummary.textContent = total
+      ? `${total} món đã chọn · Chạm để thêm món`
+      : "Chạm để xem menu";
+  }
+</script>
