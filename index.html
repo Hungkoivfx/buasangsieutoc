@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bữa sáng siêu tốc — Đặt món</title>
+
+  <style>
+    :root {
+      --green: #176b45;
+      --green-dark: #105235;
+      --green-light: #e9f4ed;
+      --orange: #ed8b35;
+      --ink: #202a24;
+      --muted: #758078;
+      --line: #e6ebe7;
+      --surface: #ffffff;
+      --background: #f5f7f4;
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .page {
+      width: min(100%, 560px);
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 26px 24px;
+      border-radius: 26px;
+      background: var(--green);
+      color: white;
+    }
+
+    .hero::after {
+      content: "☀";
+      position: absolute;
+      right: 18px;
+      top: 8px;
+      color: rgba(255, 255, 255, 0.16);
+      font-size: 112px;
+      line-height: 1;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #d7ebdd;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 300px;
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.12;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      margin: 12px 0 0;
+      color: #e6f2e9;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .order-hours {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 17px;
+      padding: 8px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 5px 18px rgba(24, 48, 32, 0.035);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 17px;
+      font-size: 17px;
+    }
+
+    .section-number {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .field {
+      margin-top: 14px;
+    }
+
+    .field:first-of-type {
+      margin-top: 0;
+    }
+
+    label,
+    .field-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .required {
+      color: #d65a43;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="time"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 13px;
+      border: 1px solid #dce3dd;
+      border-radius: 12px;
+      outline: none;
+      background: white;
+      color: var(--ink);
+    }
+
+    input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.1);
+    }
+
+    .hint {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .menu-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .menu-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .menu-item:has(.menu-check:checked) {
+      border-color: var(--green);
+      background: #f7fbf8;
+    }
+
+    .menu-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .menu-check {
+      width: 18px;
+      height: 18px;
+      margin: 2px 0 0;
+      accent-color: var(--green);
+      flex: 0 0 auto;
+    }
+
+    .menu-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .menu-type {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .quantity {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quantity button {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: white;
+      color: var(--green);
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .quantity button:disabled {
+      color: #b8c0ba;
+      cursor: default;
+    }
+
+    .quantity-value {
+      min-width: 16px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .order-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .order-summary strong {
+      color: var(--green-dark);
+      font-size: 14px;
+    }
+
+    .submit-button {
+      width: 100%;
+      min-height: 54px;
+      border: 0;
+      border-radius: 15px;
+      background: var(--orange);
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 7px 15px rgba(237, 139, 53, 0.2);
+    }
+
+    .submit-button:hover {
+      background: #df7924;
+    }
+
+    .footer-note {
+      margin: -4px 8px 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .message {
+      display: none;
+      padding: 14px;
+      border: 1px solid #cce5d3;
+      border-radius: 12px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .message.show {
+      display: block;
+    }
+
+    @media (max-width: 380px) {
+      .card {
+        padding: 16px;
+      }
+
+      .menu-item {
+        gap: 7px;
+        padding: 11px 9px;
+      }
+
+      .quantity {
+        gap: 5px;
+      }
+
+      .quantity button {
+        width: 28px;
+        height: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Đặt trước · Nhận nhanh</p>
+      <h1>Bữa sáng<br />siêu tốc</h1>
+      <p class="hero-copy">
+        Chọn món yêu thích, đặt trước để bữa sáng của bạn luôn sẵn sàng.
+      </p>
+      <div class="order-hours">◷ Đặt món từ 18:00 đến 03:00</div>
+    </header>
+
+    <form id="orderForm">
+      <section class="card" aria-labelledby="customerHeading">
+        <h2 class="section-title" id="customerHeading">
+          <span class="section-number">1</span>
+          Thông tin khách hàng
+        </h2>
+
+        <div class="field">
+          <label for="customerName">Họ và tên <span class="required">*</span></label>
+          <input
+            id="customerName"
+            name="customerName"
+            type="text"
+            placeholder="Nhập họ và tên"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="phone">Số điện thoại <span class="required">*</span></label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            placeholder="Ví dụ: 09xx xxx xxx"
+            autocomplete="tel"
+            inputmode="tel"
+            pattern="[0-9+() .-]{9,16}"
+            required
+          />
+          <p class="hint">Số điện thoại dùng để thông báo khi món đã chuẩn bị xong.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="menuHeading">
+        <h2 class="section-title" id="menuHeading">
+          <span class="section-number">2</span>
+          Chọn món
+        </h2>
+        <p class="hint" style="margin: -8px 0 14px;">Chọn món và điều chỉnh số lượng.</p>
+
+        <div class="menu-list" id="menuList">
+          <div class="menu-item" data-name="Bánh mì bò tiêu đen">
+            <div class="menu-main">
+              <input class="menu-check" type="checkbox" aria-label="Chọn bánh mì bò tiêu đen" />
+              <div>
+                <span class="menu-name">Bánh mì bò tiêu đen</span>
+                <span class="menu-type">Bánh mì</span>
+              </div>
+            </div>
+            <div class="quantity">
+              <button type="button" class="minus" aria-label="Giảm số lượng" disabled>−</button>
+              <span class="quantity-value">0</span>
+              <button type="button" class="plus" aria-label="Tăng số lượng">+</button>
+            </div>
+          </div>
+
+          <div class="menu-item" data-name="Bánh mì heo xá xíu">
+            <div class="menu-main">
+              <input class="menu-check" type="checkbox" aria-label="Chọn bánh mì heo xá xíu" />
+              <div>
+                <span class="menu-name">Bánh mì heo xá xíu</span>
+                <span class="menu-type">Bánh mì</span>
+              </div>
+            </div>
+            <div class="quantity">
+              <button type="button" class="minus" aria-label="Giảm số lượng" disabled>−</button>
+              <span class="quantity-value">0</span>
+              <button type="button" class="plus" aria-label="Tăng số lượng">+</button>
+            </div>
+          </div>
+
+          <div class="menu-item" data-name="Sandwich phô mai xúc xích">
+            <div class="menu-main">
+              <input class="menu-check" type="checkbox" aria-label="Chọn sandwich phô mai xúc xích" />
+              <div>
+                <span class="menu-name">Sandwich phô mai xúc xích</span>
+                <span class="menu-type">Sandwich</span>
+              </div>
+            </div>
+            <div class="quantity">
+              <button type="button" class="minus" aria-label="Giảm số lượng" disabled>−</button>
+              <span class="quantity-value">0</span>
+              <button type="button" class="plus" aria-label="Tăng số lượng">+</button>
+            </div>
+          </div>
+
+          <div class="menu-item" data-name="Sandwich jambon phô mai">
+            <div class="menu-main">
+              <input class="menu-check" type="checkbox" aria-label="Chọn sandwich jambon phô mai" />
+              <div>
+                <span class="menu-name">Sandwich jambon phô mai</span>
+                <span class="menu-type">Sandwich</span>
+              </div>
+            </div>
+            <div class="quantity">
+              <button type="button" class="minus" aria-label="Giảm số lượng" disabled>−</button>
+              <span class="quantity-value">0</span>
+              <button type="button" class="plus" aria-label="Tăng số lượng">+</button>
+            </div>
+          </div>
+
+          <div class="menu-item" data-name="Mỳ Ý">
+            <div class="menu-main">
+              <input class="menu-check" type="checkbox" aria-label="Chọn mỳ Ý" />
+              <div>
+                <span class="menu-name">Mỳ Ý</span>
+                <span class="menu-type">Món nóng</span>
+              </div>
+            </div>
+            <div class="quantity">
+              <button type="button" class="minus" aria-label="Giảm số lượng" disabled>−</button>
+              <span class="quantity-value">0</span>
+              <button type="button" class="plus" aria-label="Tăng số lượng">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-summary">
+          <span>Số lượng món đã chọn</span>
+          <strong id="totalItems">0 món</strong>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="pickupHeading">
+        <h2 class="section-title" id="pickupHeading">
+          <span class="section-number">3</span>
+          Giờ nhận món
+        </h2>
+
+        <div class="field">
+          <label for="pickupTime">Thời gian dự kiến nhận <span class="required">*</span></label>
+          <input id="pickupTime" name="pickupTime" type="time" required />
+          <p class="hint">Khách đỗ xe trước cửa, vào thanh toán và nhận món.</p>
+        </div>
+      </section>
+
+      <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+
+      <button class="submit-button" type="submit">Gửi đơn đặt hàng</button>
+      <p class="footer-note">
+        Vui lòng kiểm tra thông tin trước khi gửi. Nhân viên sẽ chuẩn bị đơn theo giờ nhận bạn đã chọn.
+      </p>
+    </form>
+  </main>
+
+  <script>
+    const menuItems = document.querySelectorAll(".menu-item");
+    const totalItems = document.getElementById("totalItems");
+    const form = document.getElementById("orderForm");
+    const formMessage = document.getElementById("formMessage");
+
+    function updateSummary() {
+      let total = 0;
+
+      menuItems.forEach((item) => {
+        const checkbox = item.querySelector(".menu-check");
+        const quantity = Number(item.querySelector(".quantity-value").textContent);
+        const minus = item.querySelector(".minus");
+
+        checkbox.checked = quantity > 0;
+        minus.disabled = quantity === 0;
+        total += quantity;
+      });
+
+      totalItems.textContent = `${total} ${total === 1 ? "món" : "món"}`;
+    }
+
+    menuItems.forEach((item) => {
+      const value = item.querySelector(".quantity-value");
+      const plus = item.querySelector(".plus");
+      const minus = item.querySelector(".minus");
+      const checkbox = item.querySelector(".menu-check");
+
+      plus.addEventListener("click", () => {
+        value.textContent = Number(value.textContent) + 1;
+        updateSummary();
+      });
+
+      minus.addEventListener("click", () => {
+        value.textContent = Math.max(0, Number(value.textContent) - 1);
+        updateSummary();
+      });
+
+      checkbox.addEventListener("change", () => {
+        value.textContent = checkbox.checked ? "1" : "0";
+        updateSummary();
+      });
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const selectedItems = [...menuItems]
+        .map((item) => ({
+          name: item.dataset.name,
+          quantity: Number(item.querySelector(".quantity-value").textContent)
+        }))
+        .filter((item) => item.quantity > 0);
+
+      if (selectedItems.length === 0) {
+        formMessage.textContent = "Vui lòng chọn ít nhất một món trước khi gửi đơn.";
+        formMessage.classList.add("show");
+        return;
+      }
+
+      if (!form.reportValidity()) return;
+
+      const name = document.getElementById("customerName").value.trim();
+      const pickupTime = document.getElementById("pickupTime").value;
+
+      formMessage.textContent =
+        `Đã ghi nhận đơn mẫu của ${name}. Giờ nhận dự kiến: ${pickupTime}. ` +
+        "Đây là bản xem trước giao diện, chưa gửi dữ liệu đến nhân viên.";
+      formMessage.classList.add("show");
+      formMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  </script>
+</body>
+</html>
