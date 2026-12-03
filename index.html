@@ -519,13 +519,21 @@ button {
         placeholder="Nhập số điện thoại">
     </div>
 
-    <div class="field">
-      <label for="pickupTime">
-        Giờ nhận món <span class="required">*</span>
-      </label>
-      <select id="pickupTime"></select>
-    </div>
-  </section>
+   
+<div class="form-group">
+  <label for="pickupTime">Giờ nhận món</label>
+  <input
+    type="text"
+    id="pickupTime"
+    class="time-input"
+    placeholder="Ví dụ: 07:35"
+    inputmode="numeric"
+    maxlength="5"
+    autocomplete="off"
+    value="07:30"
+  >
+  <small>Thời gian nhận từ 06:15 đến 10:00</small>
+</div>
 
   <section class="section">
     <div class="section-title">CHỌN MÓN</div>
