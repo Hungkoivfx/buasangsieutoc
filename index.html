@@ -308,12 +308,28 @@ button {
 .gate-icon {
   width: 76px;
   height: 76px;
+  border: 0;
   border-radius: 25px;
   background: var(--orange-light);
   display: grid;
   place-items: center;
   font-size: 34px;
   margin: 0 auto 20px;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gate-icon:active {
+  transform: scale(.94);
+}
+
+.gate-test-hint {
+  margin-top: 12px;
+  color: #b7a397;
+  font-size: 10px;
+  user-select: none;
 }
 
 .gate-screen h2 {
@@ -538,12 +554,14 @@ button {
   </main>
 
   <section id="gateScreen" class="gate-screen" hidden>
-    <div class="gate-icon">🔒</div>
+    <button type="button" class="gate-icon" id="gateUnlockTrigger"
+      aria-label="Mở khóa kiểm thử">🔒</button>
     <h2>Hiện chưa nhận đơn</h2>
     <p>Cổng đặt hàng bữa sáng của Tascus Food hiện đang đóng.</p>
     <div class="gate-time" id="gateNextOpening">
       Cổng sẽ mở lại lúc 18:00.
     </div>
+    <div class="gate-test-hint" id="gateTestHint"></div>
   </section>
 
 </div>
@@ -627,6 +645,11 @@ let groups = [];
 let activeGroupIndex = null;
 let orderPayload = null;
 let gateOpen = false;
+
+// Mở khóa kiểm thử chỉ tồn tại trong phiên trang hiện tại.
+let testModeUnlocked = false;
+let lockTapCount = 0;
+let lockTapTimer = null;
 
 const productList = document.getElementById("productList");
 const productGrid = document.getElementById("productGrid");
@@ -775,7 +798,7 @@ function renderProducts() {
 /* THÊM MÓN */
 
 function addGroup() {
-  if (!gateOpen) return;
+  if (!isOrderAccessAllowed()) return;
 
   const group = {
     productId: null,
@@ -789,7 +812,7 @@ function addGroup() {
 }
 
 function openProductModal(index) {
-  if (!gateOpen) return;
+  if (!isOrderAccessAllowed()) return;
 
   activeGroupIndex = index;
   productModal.classList.add("show");
@@ -868,8 +891,13 @@ function isOrderGateOpen() {
   return minutes >= 1080 || minutes < 180;
 }
 
+// Quyền truy cập thực tế hoặc được mở khóa thủ công để kiểm thử.
+function isOrderAccessAllowed() {
+  return isOrderGateOpen() || testModeUnlocked;
+}
+
 function updateOrderGate() {
-  const open = isOrderGateOpen();
+  const open = isOrderAccessAllowed();
   gateOpen = open;
 
   const orderScreen = document.getElementById("orderScreen");
@@ -898,7 +926,7 @@ function updateOrderGate() {
 /* XÁC NHẬN ĐƠN */
 
 function prepareOrder() {
-  if (!isOrderGateOpen()) {
+  if (!isOrderAccessAllowed()) {
     updateOrderGate();
     alert("Cổng đặt hàng đã đóng. Vui lòng quay lại từ 18:00.");
     return;
@@ -989,7 +1017,7 @@ function closeConfirmModal() {
 /* GỬI ĐƠN */
 
 function confirmOrder() {
-  if (!isOrderGateOpen()) {
+  if (!isOrderAccessAllowed()) {
     closeConfirmModal();
     updateOrderGate();
     alert("Cổng đặt hàng đã đóng. Đơn hàng chưa được gửi.");
@@ -1014,7 +1042,39 @@ function confirmOrder() {
   closeConfirmModal();
 }
 
+/* MỞ KHÓA KIỂM THỬ: NHẤN BIỂU TƯỢNG Ổ KHÓA 10 LẦN */
+
+function handleGateLockTap() {
+  if (testModeUnlocked) return;
+
+  lockTapCount++;
+
+  const hint = document.getElementById("gateTestHint");
+  hint.textContent = `Kiểm thử: ${lockTapCount}/10`;
+
+  // Nếu ngừng nhấn quá 3 giây thì đếm lại từ đầu.
+  clearTimeout(lockTapTimer);
+  lockTapTimer = setTimeout(() => {
+    lockTapCount = 0;
+    hint.textContent = "";
+  }, 3000);
+
+  if (lockTapCount >= 10) {
+    testModeUnlocked = true;
+    clearTimeout(lockTapTimer);
+    lockTapCount = 0;
+
+    document.getElementById("gateUnlockTrigger").textContent = "🔓";
+    hint.textContent = "ĐÃ MỞ KHÓA KIỂM THỬ · Chỉ trong phiên này";
+
+    updateOrderGate();
+  }
+}
+
 /* KHỞI TẠO */
+
+document.getElementById("gateUnlockTrigger")
+  .addEventListener("click", handleGateLockTap);
 
 document.getElementById("addProductBtn")
   .addEventListener("click", addGroup);
