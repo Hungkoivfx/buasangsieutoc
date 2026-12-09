@@ -34,6 +34,7 @@ button, input {
 
 button {
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .page {
@@ -119,10 +120,67 @@ button {
   font-size: 12px;
 }
 
+/* GIỜ NHẬN MÓN */
+
+.time-field-card {
+  border: 1px solid #f3d5bf;
+  border-radius: 15px;
+  background: #fff8f2;
+  padding: 13px 14px 12px;
+}
+
+.time-field-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--orange-dark);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .6px;
+  margin-bottom: 7px;
+}
+
+.time-icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #ffeadb;
+  font-size: 17px;
+}
+
 .time-input {
-  font-size: 19px !important;
-  font-weight: 750;
+  width: 100%;
+  height: 48px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  color: var(--orange-dark);
+  font-size: 27px !important;
+  font-weight: 850;
   letter-spacing: 1px;
+  outline: none;
+  color-scheme: light;
+  cursor: pointer;
+}
+
+.time-input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  width: 25px;
+  height: 25px;
+  opacity: .75;
+  filter: invert(49%) sepia(79%) saturate(1100%)
+          hue-rotate(344deg) brightness(97%);
+}
+
+.time-hint {
+  color: #a17d65;
+  font-size: 11px;
+  margin-top: 5px;
+  line-height: 1.4;
 }
 
 .divider {
@@ -130,6 +188,8 @@ button {
   background: var(--border);
   margin: 24px 0;
 }
+
+/* DANH SÁCH MÓN */
 
 .product-list {
   display: flex;
@@ -200,41 +260,64 @@ button {
   margin-top: 4px;
 }
 
+/* NÚT TĂNG GIẢM SỐ LƯỢNG */
+
 .quantity {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
   flex-shrink: 0;
 }
 
 .qty-btn {
-  width: 29px;
-  height: 29px;
-  border: 1px solid #e8e8e8;
-  background: white;
-  border-radius: 9px;
-  color: var(--orange);
-  font-size: 19px;
-  font-weight: 700;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
   display: grid;
   place-items: center;
+  border: 1px solid #f0d4c1;
+  border-radius: 12px;
+  background: #fff8f2;
+  color: var(--orange);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
   padding: 0;
+  touch-action: manipulation;
+}
+
+.qty-btn:active:not(:disabled) {
+  background: #ffe5d2;
+  transform: scale(.95);
+}
+
+.qty-btn:disabled {
+  opacity: .35;
+  background: #f5f5f5;
+  color: #aaa;
+  cursor: not-allowed;
 }
 
 .qty-number {
-  min-width: 15px;
+  min-width: 22px;
   text-align: center;
-  font-size: 14px;
-  font-weight: 800;
+  font-size: 18px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
 }
 
 .remove-btn {
   border: 0;
   background: transparent;
   color: #aaa;
-  font-size: 18px;
+  font-size: 22px;
   padding: 3px;
-  margin-left: 2px;
+  margin-left: 0;
+  flex-shrink: 0;
+}
+
+.remove-btn:active {
+  color: #e44;
 }
 
 .add-btn {
@@ -249,16 +332,25 @@ button {
   margin-top: 13px;
 }
 
-.add-btn:active {
+.add-btn:active:not(:disabled) {
   background: #ffe8d5;
 }
 
-.empty-note {
+.add-btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  border-style: solid;
+}
+
+.notice {
   font-size: 12px;
   color: #999;
+  line-height: 1.5;
+  margin-top: 20px;
   text-align: center;
-  margin-top: 12px;
 }
+
+/* NÚT ĐẶT HÀNG */
 
 .bottom-bar {
   position: fixed;
@@ -294,7 +386,7 @@ button {
   cursor: not-allowed;
 }
 
-/* GATE */
+/* CỔNG ĐẶT HÀNG */
 
 .gate-screen {
   padding: 48px 25px;
@@ -319,6 +411,7 @@ button {
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 
 .gate-icon:active {
@@ -353,7 +446,7 @@ button {
   font-size: 14px;
 }
 
-/* PRODUCT MODAL */
+/* POPUP CHỌN MÓN */
 
 .modal {
   position: fixed;
@@ -447,7 +540,7 @@ button {
   pointer-events: none;
 }
 
-/* CONFIRM */
+/* POPUP XÁC NHẬN */
 
 .confirm-content {
   max-height: 65vh;
@@ -490,14 +583,6 @@ button {
   background: var(--orange);
   color: white;
 }
-
-.notice {
-  font-size: 12px;
-  color: #999;
-  line-height: 1.5;
-  margin-top: 20px;
-  text-align: center;
-}
 </style>
 </head>
 
@@ -529,12 +614,29 @@ button {
     </div>
 
     <div class="field">
-      <label for="pickupTime">Giờ nhận món *</label>
-      <input id="pickupTime" class="time-input"
-        type="text" inputmode="numeric"
-        maxlength="5" placeholder="Ví dụ: 07:35"
-        value="07:30" autocomplete="off">
-      <small>Nhập giờ từ 06:15 đến 10:00, chính xác tới từng phút.</small>
+      <div class="time-field-card">
+
+        <div class="time-field-heading">
+          <span class="time-icon">◷</span>
+          GIỜ NHẬN MÓN *
+        </div>
+
+        <input
+          id="pickupTime"
+          class="time-input"
+          type="time"
+          step="60"
+          min="06:15"
+          max="10:00"
+          value="07:30"
+          required
+        >
+
+        <div class="time-hint">
+          Chạm để chọn giờ nhận món từ 06:15 đến 10:00.
+        </div>
+
+      </div>
     </div>
 
     <div class="divider"></div>
@@ -548,20 +650,27 @@ button {
     </button>
 
     <div class="notice">
+      Tối đa 3 món trong một đơn, mỗi món tối đa 3 phần.
       Vui lòng kiểm tra thông tin trước khi xác nhận đặt hàng.
     </div>
 
   </main>
 
   <section id="gateScreen" class="gate-screen" hidden>
+
     <button type="button" class="gate-icon" id="gateUnlockTrigger"
       aria-label="Mở khóa kiểm thử">🔒</button>
+
     <h2>Hiện chưa nhận đơn</h2>
+
     <p>Cổng đặt hàng bữa sáng của Tascus Food hiện đang đóng.</p>
+
     <div class="gate-time" id="gateNextOpening">
       Cổng sẽ mở lại lúc 18:00.
     </div>
+
     <div class="gate-test-hint" id="gateTestHint"></div>
+
   </section>
 
 </div>
@@ -580,6 +689,7 @@ button {
 
     <div class="modal-heading">
       <h3>Chọn món ăn</h3>
+
       <button class="close-btn" type="button"
         onclick="closeProductModal()">×</button>
     </div>
@@ -596,6 +706,7 @@ button {
 
     <div class="modal-heading">
       <h3>Xác nhận đơn hàng</h3>
+
       <button class="close-btn" type="button"
         onclick="closeConfirmModal()">×</button>
     </div>
@@ -605,6 +716,7 @@ button {
     <div class="confirm-actions">
       <button type="button" class="cancel-btn"
         onclick="closeConfirmModal()">Quay lại</button>
+
       <button type="button" class="confirm-submit"
         id="confirmSubmitBtn">Xác nhận</button>
     </div>
@@ -640,6 +752,9 @@ const MENU = [
     image: "images/my-y.jpg"
   }
 ];
+
+const MAX_PRODUCT_LINES = 3;
+const MAX_QUANTITY = 3;
 
 let groups = [];
 let activeGroupIndex = null;
@@ -685,6 +800,7 @@ function buildProductGrid() {
     name.textContent = product.name;
 
     option.append(img, name);
+
     option.addEventListener("click", () => {
       selectProduct(product.id);
     });
@@ -702,15 +818,30 @@ function buildProductGrid() {
 function renderProducts() {
   productList.innerHTML = "";
 
+  // Cập nhật trạng thái nút thêm món.
+  const addButton = document.getElementById("addProductBtn");
+
+  addButton.disabled = groups.length >= MAX_PRODUCT_LINES;
+
+  addButton.textContent = groups.length >= MAX_PRODUCT_LINES
+    ? "Đã đạt giới hạn 3 món"
+    : "＋ Thêm món";
+
   groups.forEach((group, index) => {
     const product = MENU.find(p => p.id === group.productId);
+
     const row = document.createElement("div");
     row.className = "product-row";
+
+    /* NÚT CHỌN MÓN */
 
     const pick = document.createElement("button");
     pick.type = "button";
     pick.className = "product-pick";
-    pick.addEventListener("click", () => openProductModal(index));
+
+    pick.addEventListener("click", () => {
+      openProductModal(index);
+    });
 
     if (product) {
       const img = document.createElement("img");
@@ -731,6 +862,7 @@ function renderProducts() {
 
       info.append(name, hint);
       pick.append(img, info);
+
     } else {
       const placeholder = document.createElement("span");
       placeholder.className = "product-placeholder";
@@ -751,6 +883,8 @@ function renderProducts() {
       pick.append(placeholder, info);
     }
 
+    /* SỐ LƯỢNG */
+
     const quantity = document.createElement("div");
     quantity.className = "quantity";
 
@@ -758,6 +892,9 @@ function renderProducts() {
     minus.type = "button";
     minus.className = "qty-btn";
     minus.textContent = "−";
+    minus.disabled = group.quantity <= 1;
+    minus.setAttribute("aria-label", "Giảm số lượng");
+
     minus.addEventListener("click", () => {
       if (group.quantity > 1) {
         group.quantity--;
@@ -773,18 +910,26 @@ function renderProducts() {
     plus.type = "button";
     plus.className = "qty-btn";
     plus.textContent = "+";
+    plus.disabled = group.quantity >= MAX_QUANTITY;
+    plus.setAttribute("aria-label", "Tăng số lượng, tối đa 3");
+
     plus.addEventListener("click", () => {
-      group.quantity++;
-      renderProducts();
+      if (group.quantity < MAX_QUANTITY) {
+        group.quantity++;
+        renderProducts();
+      }
     });
 
     quantity.append(minus, number, plus);
+
+    /* XÓA MÓN */
 
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "remove-btn";
     remove.textContent = "×";
     remove.setAttribute("aria-label", "Xóa món");
+
     remove.addEventListener("click", () => {
       groups.splice(index, 1);
       renderProducts();
@@ -799,6 +944,11 @@ function renderProducts() {
 
 function addGroup() {
   if (!isOrderAccessAllowed()) return;
+
+  if (groups.length >= MAX_PRODUCT_LINES) {
+    alert("Mỗi đơn hàng chỉ được chọn tối đa 3 món.");
+    return;
+  }
 
   const group = {
     productId: null,
@@ -824,23 +974,32 @@ function closeProductModal() {
 
 function selectProduct(productId) {
   if (activeGroupIndex === null) return;
+  if (!groups[activeGroupIndex]) return;
 
   groups[activeGroupIndex].productId = productId;
 
   closeProductModal();
   renderProducts();
+
+  activeGroupIndex = null;
 }
 
 /* KIỂM TRA GIỜ NHẬN MÓN */
 
 function validatePickupTime() {
   const input = document.getElementById("pickupTime");
-  const value = input.value.trim();
+  const value = input.value;
+
+  if (!value) {
+    alert("Vui lòng chọn giờ nhận món.");
+    input.focus();
+    return false;
+  }
 
   const match = value.match(/^(\d{2}):(\d{2})$/);
 
   if (!match) {
-    alert("Vui lòng nhập giờ theo định dạng HH:mm. Ví dụ: 07:35.");
+    alert("Vui lòng chọn giờ nhận món hợp lệ.");
     input.focus();
     return false;
   }
@@ -849,13 +1008,8 @@ function validatePickupTime() {
   const minutes = Number(match[2]);
   const total = hours * 60 + minutes;
 
-  if (
-    hours > 23 ||
-    minutes > 59 ||
-    total < 375 ||
-    total > 600
-  ) {
-    alert("Giờ nhận món phải nằm trong khoảng 06:15 đến 10:00.");
+  if (total < 375 || total > 600) {
+    alert("Giờ nhận món phải từ 06:15 đến 10:00.");
     input.focus();
     return false;
   }
@@ -884,7 +1038,7 @@ function vietnamTimeParts() {
   return result;
 }
 
-function isOrderGateOpen() {
+function isScheduledOrderGateOpen() {
   const time = vietnamTimeParts();
   const minutes = time.hour * 60 + time.minute;
 
@@ -893,7 +1047,7 @@ function isOrderGateOpen() {
 
 // Quyền truy cập thực tế hoặc được mở khóa thủ công để kiểm thử.
 function isOrderAccessAllowed() {
-  return isOrderGateOpen() || testModeUnlocked;
+  return isScheduledOrderGateOpen() || testModeUnlocked;
 }
 
 function updateOrderGate() {
@@ -920,6 +1074,10 @@ function updateOrderGate() {
 
     productModal.classList.remove("show");
     confirmModal.classList.remove("show");
+
+  } else if (testModeUnlocked && !isScheduledOrderGateOpen()) {
+    document.getElementById("gateTestHint").textContent =
+      "ĐÃ MỞ KHÓA KIỂM THỬ · Chỉ trong phiên này";
   }
 }
 
@@ -934,7 +1092,7 @@ function prepareOrder() {
 
   const name = document.getElementById("customerName").value.trim();
   const phone = document.getElementById("customerPhone").value.trim();
-  const pickupTime = document.getElementById("pickupTime").value.trim();
+  const pickupTime = document.getElementById("pickupTime").value;
 
   if (!/^0\d{9}$/.test(phone)) {
     alert("Vui lòng nhập số điện thoại gồm 10 chữ số, bắt đầu bằng số 0.");
@@ -949,8 +1107,22 @@ function prepareOrder() {
     return;
   }
 
+  if (groups.length > MAX_PRODUCT_LINES) {
+    alert("Mỗi đơn hàng chỉ được chọn tối đa 3 món.");
+    return;
+  }
+
   if (groups.some(group => !group.productId)) {
     alert("Bạn còn dòng món chưa chọn. Vui lòng kiểm tra lại.");
+    return;
+  }
+
+  if (groups.some(group =>
+    !Number.isInteger(group.quantity) ||
+    group.quantity < 1 ||
+    group.quantity > MAX_QUANTITY
+  )) {
+    alert("Số lượng mỗi món phải từ 1 đến 3 phần.");
     return;
   }
 
@@ -975,6 +1147,8 @@ function prepareOrder() {
   renderConfirmation(orderPayload);
   confirmModal.classList.add("show");
 }
+
+/* HIỂN THỊ POPUP XÁC NHẬN */
 
 function renderConfirmation(order) {
   const content = document.getElementById("confirmContent");
@@ -1026,10 +1200,32 @@ function confirmOrder() {
 
   if (!orderPayload) return;
 
+  // Kiểm tra lại dữ liệu trước khi gửi.
+  if (
+    !Array.isArray(orderPayload.items) ||
+    orderPayload.items.length < 1 ||
+    orderPayload.items.length > MAX_PRODUCT_LINES
+  ) {
+    alert("Đơn hàng không hợp lệ. Tối đa 3 món.");
+    return;
+  }
+
+  if (orderPayload.items.some(item =>
+    !Number.isInteger(item.quantity) ||
+    item.quantity < 1 ||
+    item.quantity > MAX_QUANTITY
+  )) {
+    alert("Số lượng mỗi món phải từ 1 đến 3 phần.");
+    return;
+  }
+
   /*
     ĐIỂM TÍCH HỢP BACKEND:
+
     Gửi orderPayload tới Google Apps Script hoặc API.
-    Hiện tại chỉ là bản giao diện demo.
+
+    Hiện tại chỉ là bản giao diện demo,
+    chưa kết nối hệ thống nhận đơn.
   */
 
   console.log("ORDER PAYLOAD:", orderPayload);
@@ -1045,6 +1241,7 @@ function confirmOrder() {
 /* MỞ KHÓA KIỂM THỬ: NHẤN BIỂU TƯỢNG Ổ KHÓA 10 LẦN */
 
 function handleGateLockTap() {
+  if (isScheduledOrderGateOpen()) return;
   if (testModeUnlocked) return;
 
   lockTapCount++;
@@ -1054,6 +1251,7 @@ function handleGateLockTap() {
 
   // Nếu ngừng nhấn quá 3 giây thì đếm lại từ đầu.
   clearTimeout(lockTapTimer);
+
   lockTapTimer = setTimeout(() => {
     lockTapCount = 0;
     hint.textContent = "";
@@ -1061,11 +1259,14 @@ function handleGateLockTap() {
 
   if (lockTapCount >= 10) {
     testModeUnlocked = true;
+
     clearTimeout(lockTapTimer);
     lockTapCount = 0;
 
     document.getElementById("gateUnlockTrigger").textContent = "🔓";
-    hint.textContent = "ĐÃ MỞ KHÓA KIỂM THỬ · Chỉ trong phiên này";
+
+    hint.textContent =
+      "ĐÃ MỞ KHÓA KIỂM THỬ · Chỉ trong phiên này";
 
     updateOrderGate();
   }
