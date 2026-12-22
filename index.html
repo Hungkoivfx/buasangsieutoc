@@ -4,198 +4,470 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f47721">
 <title>Bữa sáng siêu tốc | Tascus Food</title>
 
 <style>
 :root {
-  --orange:#f47721;
-  --orange-dark:#df6415;
-  --orange-light:#fff3e9;
-  --text:#262626;
-  --muted:#858585;
-  --border:#ececec;
-  --white:#fff;
+  --orange: #f47721;
+  --orange-dark: #df6414;
+  --cream: #fff8f1;
+  --text: #292929;
+  --muted: #777;
+  --line: #eee2d7;
+  --green: #25834b;
+  --red: #c83d32;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;background:#f7f7f7;color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f5f5f5;
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
 }
-button,input{font:inherit}
-button{cursor:pointer}
-button:disabled{cursor:not-allowed;opacity:.4}
-.page{
-  width:100%;max-width:520px;min-height:100vh;
-  margin:auto;background:white;padding-bottom:110px
+
+button, input {
+  font: inherit;
 }
-.header{
-  padding:28px 22px 24px;
-  background:linear-gradient(135deg,#fff2e7,#fffaf6)
+
+button { cursor: pointer; }
+
+.page {
+  width: 100%;
+  max-width: 520px;
+  min-height: 100vh;
+  margin: auto;
+  background: white;
+  padding-bottom: 105px;
+  box-shadow: 0 0 25px #0000000b;
 }
-.brand{
-  font-size:13px;color:var(--orange);font-weight:800;
-  letter-spacing:1.5px
+
+.header {
+  padding: 25px 20px 22px;
+  color: white;
+  background: var(--orange);
+  text-align: center;
 }
-.header h1{
-  font-size:27px;line-height:1.2;margin:13px 0 8px;font-weight:850
+
+.header h1 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -.5px;
 }
-.header p{color:#777;font-size:14px;line-height:1.5;margin:0}
-.content{padding:22px 18px}
-.section-title{font-size:17px;font-weight:800;margin:0 0 16px}
-.field{margin-bottom:18px}
-.field label{
-  display:block;font-size:13px;font-weight:700;margin-bottom:8px
+
+.header p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  opacity: .95;
 }
-.field input{
-  width:100%;height:49px;border:1px solid #e4e4e4;
-  border-radius:12px;padding:0 14px;outline:none;
-  font-size:15px;background:white
+
+.content { padding: 20px 16px; }
+
+.section-title {
+  margin: 0 0 14px;
+  font-size: 17px;
+  font-weight: 800;
 }
-.field input:focus{
-  border-color:var(--orange);
-  box-shadow:0 0 0 3px rgba(244,119,33,.1)
+
+.field { margin-bottom: 16px; }
+
+.field label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 700;
 }
-.field input::placeholder{color:#b4b4b4}
-.field small{
-  display:block;margin-top:7px;color:var(--muted);font-size:12px
+
+.field input {
+  display: block;
+  width: 100%;
+  height: 46px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: var(--text);
 }
-.time-input{font-size:19px!important;font-weight:750;letter-spacing:1px}
-.pickup-date{
-  margin-top:9px;padding:11px 13px;background:var(--orange-light);
-  border-radius:10px;color:var(--orange-dark);
-  font-size:13px;font-weight:750
+
+.field input:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px #f477211a;
 }
-.divider{height:1px;background:var(--border);margin:24px 0}
-.product-list{display:flex;flex-direction:column;gap:11px}
-.product-row{
-  display:flex;align-items:center;gap:10px;
-  border:1px solid var(--border);border-radius:14px;
-  padding:10px;min-height:70px
+
+.field input[readonly] {
+  background: #fafafa;
+  color: #555;
 }
-.product-pick{
-  flex:1;min-width:0;min-height:45px;display:flex;
-  align-items:center;gap:10px;border:0;background:transparent;
-  text-align:left;padding:0;color:var(--text)
+
+.info-note {
+  margin: -5px 0 18px;
+  padding: 11px 12px;
+  border-radius: 9px;
+  background: var(--cream);
+  color: #87502b;
+  font-size: 12px;
+  line-height: 1.5;
 }
-.product-thumb,.product-placeholder{
-  width:48px;height:48px;flex-shrink:0;border-radius:10px
+
+.divider {
+  height: 1px;
+  margin: 22px 0;
+  background: var(--line);
 }
-.product-thumb{object-fit:cover;background:#f5f5f5}
-.product-placeholder{
-  display:grid;place-items:center;background:#fff2e8;
-  color:var(--orange);font-size:21px
+
+.product-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f1f1;
 }
-.product-info{min-width:0}
-.product-name{display:block;font-size:14px;font-weight:750;line-height:1.35}
-.product-hint{display:block;color:#999;font-size:12px;margin-top:4px}
-.quantity{display:flex;align-items:center;gap:9px;flex-shrink:0}
-.qty-btn{
-  width:42px;height:42px;flex:0 0 42px;font-size:25px;
-  font-weight:800;touch-action:manipulation;border:0;
-  border-radius:10px;background:#fff3e9;color:var(--orange-dark)
+
+.product-thumb {
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #f5f5f5;
 }
-.qty-number{min-width:22px;font-size:18px;font-weight:700;text-align:center}
-.remove-btn{
-  border:0;background:transparent;color:#aaa;
-  font-size:18px;padding:3px;margin-left:2px
+
+.product-info {
+  flex: 1;
+  min-width: 0;
 }
-.add-btn{
-  width:100%;height:48px;border:1.5px dashed #f3a36e;
-  border-radius:13px;background:var(--orange-light);
-  color:var(--orange-dark);font-weight:800;font-size:14px;margin-top:13px
+
+.product-name {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
 }
-.add-btn:active{background:#ffe8d5}
-.empty-note{font-size:12px;color:#999;text-align:center;margin-top:12px}
-.bottom-bar{
-  position:fixed;bottom:0;left:0;right:0;z-index:5;
-  padding:12px 18px calc(12px + env(safe-area-inset-bottom));
-  background:rgba(255,255,255,.96);border-top:1px solid #eee;
-  max-width:520px;margin:auto
+
+.product-sub {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
 }
-.submit-btn{
-  width:100%;height:53px;background:var(--orange);
-  border:0;border-radius:14px;color:white;font-size:15px;
-  font-weight:850;letter-spacing:.3px
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
-.submit-btn:active{background:var(--orange-dark)}
-.submit-btn:disabled{background:#bbb}
-.gate-screen{padding:48px 25px;text-align:center}
-.gate-screen[hidden]{display:none}
-.gate-icon{
-  width:76px;height:76px;border:0;border-radius:25px;
-  background:var(--orange-light);display:grid;place-items:center;
-  font-size:34px;margin:0 auto 20px
+
+.qty-btn {
+  width: 31px;
+  height: 31px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff0e5;
+  color: var(--orange-dark);
+  font-size: 19px;
+  font-weight: 800;
 }
-.gate-screen h2{font-size:22px;margin:0 0 10px}
-.gate-screen p{color:#777;font-size:14px;line-height:1.6}
-.gate-time{
-  margin-top:20px;padding:15px;border-radius:13px;
-  background:#fff6ef;color:var(--orange-dark);
-  font-weight:750;font-size:14px
+
+.qty-btn:disabled {
+  opacity: .3;
+  cursor: not-allowed;
 }
-.modal{
-  position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);
-  display:none;align-items:flex-end;justify-content:center
+
+.qty-number {
+  min-width: 17px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 800;
 }
-.modal.show{display:flex}
-.modal-card{
-  background:white;width:100%;max-width:520px;
-  border-radius:23px 23px 0 0;
-  padding:20px 18px calc(24px + env(safe-area-inset-bottom));
-  animation:slideUp .2s ease
+
+.remove-btn {
+  display: block;
+  margin: 7px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #b64b3d;
+  font-size: 11px;
 }
-@keyframes slideUp{
-  from{transform:translateY(40px);opacity:.5}
-  to{transform:translateY(0);opacity:1}
+
+.add-product-btn {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px;
+  border: 1.5px dashed #f3a36e;
+  border-radius: 10px;
+  background: #fffaf6;
+  color: var(--orange-dark);
+  font-size: 13px;
+  font-weight: 800;
 }
-.modal-heading{
-  display:flex;align-items:center;justify-content:space-between;margin-bottom:18px
+
+.add-product-btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
 }
-.modal-heading h3{font-size:18px;margin:0}
-.close-btn{
-  width:32px;height:32px;border:0;background:#f3f3f3;
-  border-radius:50%;font-size:18px
+
+.quantity-summary {
+  margin-top: 13px;
+  text-align: right;
+  color: #666;
+  font-size: 12px;
 }
-.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}
-.product-option{
-  border:1px solid #eee;border-radius:13px;background:white;
-  padding:7px;text-align:center;min-width:0
+
+.quantity-summary strong { color: var(--orange-dark); }
+
+.bottom-bar {
+  position: fixed;
+  z-index: 5;
+  bottom: 0;
+  left: 50%;
+  width: 100%;
+  max-width: 520px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  border-top: 1px solid #eee;
+  background: #ffffffed;
+  backdrop-filter: blur(8px);
 }
-.product-option:active{border-color:var(--orange);background:var(--orange-light)}
-.product-option img{
-  width:100%;aspect-ratio:1;object-fit:cover;
-  border-radius:9px;background:#f5f5f5;display:block
+
+.submit-btn {
+  width: 100%;
+  height: 49px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--orange);
+  color: white;
+  font-size: 15px;
+  font-weight: 900;
 }
-.product-option span{
-  display:block;font-size:12px;font-weight:750;line-height:1.35;
-  margin-top:8px;min-height:32px
+
+.submit-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
 }
-.grid-empty{visibility:hidden;pointer-events:none}
-.confirm-content{max-height:65vh;overflow-y:auto}
-.confirm-line{
-  display:flex;justify-content:space-between;gap:15px;
-  padding:10px 0;border-bottom:1px solid #eee;font-size:14px
+
+/* Product picker */
+.modal-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 15px;
+  background: #0008;
 }
-.confirm-line strong{text-align:right}
-.confirm-actions{display:flex;gap:10px;margin-top:20px}
-.confirm-actions button{
-  flex:1;height:47px;border-radius:12px;
-  font-weight:800;border:0
+
+.modal-backdrop.show { display: flex; }
+
+.modal {
+  width: 100%;
+  max-width: 490px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 19px;
+  border-radius: 18px;
+  background: white;
+  animation: slideUp .2s ease;
 }
-.cancel-btn{background:#f1f1f1;color:#555}
-.confirm-submit{background:var(--orange);color:white}
-.notice{
-  font-size:12px;color:#999;line-height:1.5;
-  margin-top:20px;text-align:center
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
-.status-message{
-  display:none;margin:14px 0;padding:12px;
-  border-radius:10px;font-size:13px;line-height:1.5
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
 }
-.status-message.show{display:block}
-.status-message.error{background:#fff0f0;color:#b42318}
-.status-message.success{background:#eefaf1;color:#16733b}
-.confirm-submit:disabled{background:#bbb}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.close-btn {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #f3f3f3;
+  font-size: 20px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.product-choice {
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  background: white;
+  text-align: left;
+}
+
+.product-choice:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.product-choice img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.45;
+  object-fit: cover;
+  background: #f5f5f5;
+}
+
+.product-choice span {
+  display: block;
+  min-height: 48px;
+  padding: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+/* Confirmation */
+.confirm-content {
+  padding: 5px 0 10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.confirm-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.confirm-line strong { text-align: right; }
+
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.confirm-actions button {
+  flex: 1;
+  min-height: 45px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.cancel-btn {
+  background: #f1f1f1;
+  color: #444;
+}
+
+.confirm-submit-btn {
+  background: var(--orange);
+  color: white;
+}
+
+.confirm-submit-btn:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.status-message {
+  display: none;
+  margin-top: 13px;
+  padding: 11px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.status-message.show { display: block; }
+.status-message.error { background: #fff0ee; color: #a72c24; }
+.status-message.success { background: #eaf7ee; color: #216d3d; }
+
+/* Closed gate */
+.gate-screen {
+  display: none;
+  min-height: 75vh;
+  padding: 65px 25px 35px;
+  text-align: center;
+}
+
+.gate-screen.show { display: block; }
+
+.gate-icon {
+  display: inline-flex;
+  width: 76px;
+  height: 76px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: #fff0e5;
+  font-size: 34px;
+}
+
+.gate-screen h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+.gate-screen p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.gate-test-area {
+  margin-top: 45px;
+  padding: 16px;
+  border: 1px dashed #e8c7ad;
+  border-radius: 12px;
+  background: #fffaf6;
+}
+
+.gate-unlock-btn {
+  min-width: 125px;
+  min-height: 45px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #333;
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  touch-action: manipulation;
+}
+
+.gate-test-hint {
+  min-height: 18px;
+  margin-top: 10px;
+  color: #777;
+  font-size: 11px;
+}
+
+.test-unlocked {
+  margin-top: 10px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+@media (min-width: 600px) {
+  .modal-backdrop { align-items: center; }
+}
 </style>
 </head>
 
@@ -204,480 +476,561 @@ button:disabled{cursor:not-allowed;opacity:.4}
 <div class="page">
 
   <header class="header">
-    <div class="brand">TASCUS FOOD</div>
-    <h1>Bữa sáng<br>siêu tốc!</h1>
-    <p>Đặt trước bữa sáng, đến cửa hàng nhận món đúng giờ.</p>
+    <h1>BỮA SÁNG SIÊU TỐC</h1>
+    <p>Đặt trước hôm nay · Nhận bánh sáng mai</p>
   </header>
 
-  <main id="orderScreen" class="content">
+  <main id="orderScreen">
+    <div class="content">
 
-    <h2 class="section-title">Thông tin nhận hàng</h2>
+      <h2 class="section-title">Thông tin nhận hàng</h2>
 
-    <div class="field">
-      <label for="customerName">Tên khách hàng</label>
-      <input id="customerName" type="text" placeholder="Tên của bạn" maxlength="80">
-    </div>
-
-    <div class="field">
-      <label for="customerPhone">Số điện thoại *</label>
-      <input id="customerPhone" type="tel" inputmode="numeric"
-        maxlength="10" placeholder="Nhập số điện thoại">
-    </div>
-
-    <div class="field">
-      <label for="pickupTime">Giờ nhận món *</label>
-      <input id="pickupTime" class="time-input" type="time"
-        step="60" min="06:15" max="10:00" value="07:30" required>
-      <small>Chọn giờ nhận món từ 06:15 đến 10:00.</small>
-      <div class="pickup-date" id="pickupDate">
-        Ngày lấy hàng: Đang xác định...
+      <div class="field">
+        <label for="customerName">Tên người nhận</label>
+        <input id="customerName" type="text" maxlength="80"
+               placeholder="Nhập tên của bạn" autocomplete="name">
       </div>
+
+      <div class="field">
+        <label for="customerPhone">Số điện thoại</label>
+        <input id="customerPhone" type="tel" inputmode="numeric"
+               maxlength="10" placeholder="Nhập số điện thoại"
+               autocomplete="tel">
+      </div>
+
+      <div class="field">
+        <label for="pickupTime">Thời gian nhận bánh</label>
+        <input id="pickupTime" type="time" min="06:15" max="10:00"
+               value="07:00">
+      </div>
+
+      <div class="field">
+        <label>Ngày nhận bánh</label>
+        <input id="pickupDate" type="text" readonly>
+      </div>
+
+      <div class="info-note">
+        Thời gian nhận bánh: 06:15 – 10:00.<br>
+        Vui lòng đến đúng giờ đã chọn để nhận đơn.
+      </div>
+
+      <div class="divider"></div>
+
+      <h2 class="section-title">Chọn món</h2>
+
+      <div id="productList"></div>
+
+      <button class="add-product-btn" id="addProductBtn"
+              type="button" onclick="addGroup()">
+        + THÊM MÓN
+      </button>
+
+      <div class="quantity-summary" id="quantitySummary">
+        Tổng số lượng: <strong>0/4 phần</strong>
+      </div>
+
     </div>
-
-    <div class="divider"></div>
-
-    <h2 class="section-title">Chọn món ăn</h2>
-
-    <div id="productList" class="product-list"></div>
-
-    <button type="button" class="add-btn" id="addProductBtn">
-      ＋ Thêm món
-    </button>
-
-    <div class="empty-note" id="quantityNote">
-      Tối đa 3 dòng món, tổng số lượng không quá 4 sản phẩm.
-    </div>
-
-    <div class="status-message" id="pageStatus"></div>
-
-    <div class="notice">
-      Vui lòng kiểm tra thông tin trước khi xác nhận đặt hàng.
-    </div>
-
   </main>
 
-  <section id="gateScreen" class="gate-screen" hidden>
+  <section class="gate-screen" id="gateScreen">
     <div class="gate-icon">🔒</div>
     <h2>Hiện chưa nhận đơn</h2>
-    <p>Cổng đặt hàng bữa sáng của Tascus Food hiện đang đóng.</p>
-    <div class="gate-time" id="gateNextOpening">
-      Cổng sẽ mở lại lúc 18:00.
+    <p id="gateMessage">
+      Hệ thống nhận đơn từ 18:00 đến trước 03:00.
+    </p>
+
+    <div class="gate-test-area">
+      <div style="font-size:12px;font-weight:800;margin-bottom:12px">
+        KHU VỰC KIỂM THỬ
+      </div>
+
+      <button class="gate-unlock-btn" id="gateUnlockTrigger"
+              type="button">
+        🔓 MỞ KHÓA
+      </button>
+
+      <div class="gate-test-hint" id="gateTestHint">
+        Chạm nút 10 lần để mở khóa kiểm thử.
+      </div>
     </div>
   </section>
 
 </div>
 
 <div class="bottom-bar" id="bottomBar">
-  <button type="button" class="submit-btn" id="submitOrderBtn">
-    ĐẶT HÀNG
+  <button class="submit-btn" id="submitOrderBtn"
+          type="button" onclick="prepareOrder()">
+    ĐẶT &amp; XÁC NHẬN BÁNH
   </button>
 </div>
 
-<!-- POPUP CHỌN MÓN -->
-<div class="modal" id="productModal">
-  <div class="modal-card">
-    <div class="modal-heading">
-      <h3>Chọn món ăn</h3>
-      <button class="close-btn" type="button" onclick="closeProductModal()">×</button>
+<!-- Product picker -->
+<div class="modal-backdrop" id="productModal"
+     onclick="backdropClose(event, 'productModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Chọn món</h2>
+      <button class="close-btn" type="button"
+              onclick="closeProductModal()">×</button>
     </div>
     <div class="product-grid" id="productGrid"></div>
   </div>
 </div>
 
-<!-- POPUP XÁC NHẬN -->
-<div class="modal" id="confirmModal">
-  <div class="modal-card">
-    <div class="modal-heading">
-      <h3>Xác nhận đơn hàng</h3>
-      <button class="close-btn" type="button" onclick="closeConfirmModal()">×</button>
+<!-- Confirmation -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Xác nhận đơn hàng</h2>
+      <button class="close-btn" type="button"
+              onclick="closeConfirmModal()">×</button>
     </div>
-    <div class="confirm-content" id="confirmContent"></div>
-    <div class="status-message" id="confirmStatus"></div>
+
+    <div class="confirm-content" id="confirmationContent"></div>
+
+    <div class="status-message" id="orderStatus"></div>
+
     <div class="confirm-actions">
-      <button type="button" class="cancel-btn" id="cancelConfirmBtn">
-        Quay lại
-      </button>
-      <button type="button" class="confirm-submit" id="confirmSubmitBtn">
-        Xác nhận
+      <button class="cancel-btn" type="button"
+              onclick="closeConfirmModal()">QUAY LẠI</button>
+      <button class="confirm-submit-btn" id="confirmSubmitBtn"
+              type="button" onclick="confirmOrder()">
+        XÁC NHẬN ĐẶT
       </button>
     </div>
   </div>
 </div>
 
-<!-- IFRAME NHẬN PHẢN HỒI TỪ APPS SCRIPT -->
-<iframe id="backendFrame" name="backendFrame"
-  title="Kết nối hệ thống đặt hàng" style="display:none"></iframe>
+<!-- Apps Script response receiver -->
+<iframe name="tascusResponseFrame" id="tascusResponseFrame"
+        style="display:none"></iframe>
 
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbxya8UFE6Jxwv5K3q2NngplZvu_9mbxj5V0XK4DXvbqoNm3xMoYY8rPJbKHLm6if3hf/exec";
+/* =========================================================
+   CẤU HÌNH
+========================================================= */
+
+const API_URL =
+  "https://script.google.com/macros/s/AKfycbxya8UFE6Jxwv5K3q2NngplZvu_9mbxj5V0XK4DXvbqoNm3xMoYY8rPJbKHLm6if3hf/exec";
+
+const TIME_ZONE = "Asia/Ho_Chi_Minh";
+
+const MAX_TOTAL_QUANTITY = 4;
+const MAX_PRODUCT_ROWS = 3;
+const MAX_QUANTITY_PER_ROW = 3;
+
+const TEST_UNLOCK_TAPS = 10;
+const TEST_UNLOCK_DURATION = 30 * 60 * 1000;
 
 const MENU = [
   {
-    id:"bo-tieu-den",
-    name:"Bánh mì bò tiêu đen",
-    image:"images/banh-mi-bo-tieu-den.jpg"
+    id: "bo-tieu-den",
+    name: "Bánh mì bò tiêu đen",
+    image: "images/banh-mi-bo-tieu-den.jpg"
   },
   {
-    id:"heo-xa-xiu",
-    name:"Bánh mì heo xá xíu",
-    image:"images/banh-mi-heo-xa-xiu.jpg"
+    id: "heo-xa-xiu",
+    name: "Bánh mì heo xá xíu",
+    image: "images/banh-mi-heo-xa-xiu.jpg"
   },
   {
-    id:"sandwich-xuc-xich",
-    name:"Sandwich phô mai xúc xích",
-    image:"images/sandwich-pho-mai-xuc-xich.jpg"
+    id: "sandwich-xuc-xich",
+    name: "Sandwich phô mai xúc xích",
+    image: "images/sandwich-pho-mai-xuc-xich.jpg"
   },
   {
-    id:"sandwich-jambon",
-    name:"Sandwich jambon phô mai",
-    image:"images/sandwich-jambon-pho-mai.jpg"
+    id: "sandwich-jambon",
+    name: "Sandwich jambon phô mai",
+    image: "images/sandwich-jambon-pho-mai.jpg"
   },
   {
-    id:"my-y",
-    name:"Mỳ Ý",
-    image:"images/my-y.jpg"
+    id: "my-y",
+    name: "Mỳ Ý",
+    image: "images/my-y.jpg"
   }
 ];
-
-const MAX_TOTAL = 4;
-const MAX_ROWS = 3;
-const MAX_PER_ROW = 3;
 
 let groups = [];
 let activeGroupIndex = null;
 let orderPayload = null;
-let isSubmitting = false;
 let pendingRequestId = null;
 let requestTimeout = null;
 
-const productList = document.getElementById("productList");
-const productGrid = document.getElementById("productGrid");
-const productModal = document.getElementById("productModal");
-const confirmModal = document.getElementById("confirmModal");
-const backendFrame = document.getElementById("backendFrame");
+let gateOpen = false;
+let testUnlockUntil = 0;
+let unlockTapCount = 0;
+let lastUnlockTap = 0;
+
+
+/* =========================================================
+   TIỆN ÍCH
+========================================================= */
 
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
   })[char]);
 }
 
-function getTotalQuantity() {
-  return groups.reduce((sum, group) => sum + group.quantity, 0);
-}
-
-function showStatus(element, message, type) {
-  element.textContent = message;
-  element.className = "status-message show " + type;
-}
-
-function clearStatus(element) {
-  element.textContent = "";
-  element.className = "status-message";
-}
-
-/* MENU */
-
-function buildProductGrid() {
-  productGrid.innerHTML = "";
-
-  MENU.forEach(product => {
-    const option = document.createElement("button");
-    option.type = "button";
-    option.className = "product-option";
-
-    const img = document.createElement("img");
-    img.src = product.image;
-    img.alt = product.name;
-    img.loading = "lazy";
-
-    const name = document.createElement("span");
-    name.textContent = product.name;
-
-    option.append(img, name);
-    option.addEventListener("click", () => selectProduct(product.id));
-
-    productGrid.appendChild(option);
-  });
-
-  const empty = document.createElement("div");
-  empty.className = "grid-empty";
-  productGrid.appendChild(empty);
-}
-
-/* DANH SÁCH MÓN */
-
-function renderProducts() {
-  productList.innerHTML = "";
-
-  const total = getTotalQuantity();
-  const canAddQuantity = total < MAX_TOTAL;
-
-  groups.forEach((group, index) => {
-    const product = MENU.find(p => p.id === group.productId);
-    const row = document.createElement("div");
-    row.className = "product-row";
-
-    const pick = document.createElement("button");
-    pick.type = "button";
-    pick.className = "product-pick";
-    pick.addEventListener("click", () => openProductModal(index));
-
-    if (product) {
-      const img = document.createElement("img");
-      img.className = "product-thumb";
-      img.src = product.image;
-      img.alt = product.name;
-
-      const info = document.createElement("span");
-      info.className = "product-info";
-
-      const name = document.createElement("span");
-      name.className = "product-name";
-      name.textContent = product.name;
-
-      const hint = document.createElement("span");
-      hint.className = "product-hint";
-      hint.textContent = "Chạm để đổi món";
-
-      info.append(name, hint);
-      pick.append(img, info);
-    } else {
-      const placeholder = document.createElement("span");
-      placeholder.className = "product-placeholder";
-      placeholder.textContent = "+";
-
-      const info = document.createElement("span");
-      info.className = "product-info";
-
-      const name = document.createElement("span");
-      name.className = "product-name";
-      name.textContent = "Chọn món ăn";
-
-      const hint = document.createElement("span");
-      hint.className = "product-hint";
-      hint.textContent = "Chạm để chọn món";
-
-      info.append(name, hint);
-      pick.append(placeholder, info);
-    }
-
-    const quantity = document.createElement("div");
-    quantity.className = "quantity";
-
-    const minus = document.createElement("button");
-    minus.type = "button";
-    minus.className = "qty-btn";
-    minus.textContent = "−";
-    minus.disabled = group.quantity <= 1;
-    minus.addEventListener("click", () => {
-      if (group.quantity > 1) {
-        group.quantity--;
-        renderProducts();
-      }
-    });
-
-    const number = document.createElement("span");
-    number.className = "qty-number";
-    number.textContent = group.quantity;
-
-    const plus = document.createElement("button");
-    plus.type = "button";
-    plus.className = "qty-btn";
-    plus.textContent = "+";
-    plus.disabled = group.quantity >= MAX_PER_ROW || !canAddQuantity;
-    plus.addEventListener("click", () => {
-      if (group.quantity < MAX_PER_ROW && getTotalQuantity() < MAX_TOTAL) {
-        group.quantity++;
-        renderProducts();
-      }
-    });
-
-    quantity.append(minus, number, plus);
-
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "remove-btn";
-    remove.textContent = "×";
-    remove.setAttribute("aria-label", "Xóa món");
-    remove.addEventListener("click", () => {
-      groups.splice(index, 1);
-      renderProducts();
-    });
-
-    row.append(pick, quantity, remove);
-    productList.appendChild(row);
-  });
-
-  const addButton = document.getElementById("addProductBtn");
-  addButton.disabled = groups.length >= MAX_ROWS || total >= MAX_TOTAL;
-
-  document.getElementById("quantityNote").textContent =
-    "Đã chọn " + total + "/" + MAX_TOTAL +
-    " sản phẩm. Tối đa " + MAX_ROWS + " dòng món.";
-}
-
-/* THÊM / CHỌN MÓN */
-
-function addGroup() {
-  if (!isOrderAccessAllowed()) return;
-
-  if (groups.length >= MAX_ROWS) {
-    alert("Mỗi đơn hàng chỉ được chọn tối đa 3 dòng món.");
-    return;
-  }
-
-  if (getTotalQuantity() >= MAX_TOTAL) {
-    alert("Tổng số lượng mỗi đơn không được vượt quá 4 sản phẩm.");
-    return;
-  }
-
-  groups.push({productId:null, quantity:1});
-  renderProducts();
-  openProductModal(groups.length - 1);
-}
-
-function openProductModal(index) {
-  if (!isOrderAccessAllowed()) return;
-  activeGroupIndex = index;
-  productModal.classList.add("show");
-}
-
-function closeProductModal() {
-  productModal.classList.remove("show");
-
-  if (groups.length && groups[groups.length - 1].productId === null) {
-    groups.pop();
-    renderProducts();
-  }
-}
-
-function selectProduct(productId) {
-  if (activeGroupIndex === null) return;
-
-  const duplicate = groups.some((group, index) =>
-    index !== activeGroupIndex && group.productId === productId
-  );
-
-  if (duplicate) {
-    alert("Món này đã có trong danh sách. Bạn hãy tăng số lượng ở dòng món hiện tại.");
-    return;
-  }
-
-  groups[activeGroupIndex].productId = productId;
-  activeGroupIndex = null;
-  productModal.classList.remove("show");
-  renderProducts();
-}
-
-/* GIỜ VIỆT NAM */
-
 function vietnamTimeParts() {
   const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone:"Asia/Ho_Chi_Minh",
-    year:"numeric",
-    month:"2-digit",
-    day:"2-digit",
-    hour:"2-digit",
-    minute:"2-digit",
-    hourCycle:"h23"
+    timeZone: TIME_ZONE,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
   }).formatToParts(new Date());
 
-  const result = {};
-  parts.forEach(part => {
-    if (part.type !== "literal") result[part.type] = Number(part.value);
-  });
-  return result;
+  const hour = Number(parts.find(p => p.type === "hour").value);
+  const minute = Number(parts.find(p => p.type === "minute").value);
+
+  return { hour, minute, totalMinutes: hour * 60 + minute };
+}
+
+function getVietnamDateParts() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+
+  return {
+    year: Number(parts.find(p => p.type === "year").value),
+    month: Number(parts.find(p => p.type === "month").value),
+    day: Number(parts.find(p => p.type === "day").value)
+  };
+}
+
+function formatDate(date) {
+  return new Intl.DateTimeFormat("vi-VN", {
+    timeZone: TIME_ZONE,
+    weekday: "long",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric"
+  }).format(date);
 }
 
 function getPickupDate() {
   const now = vietnamTimeParts();
-  const minutes = now.hour * 60 + now.minute;
-
-  let offsetDays;
-
-  if (minutes >= 1080) {
-    offsetDays = 1;
-  } else if (minutes < 180) {
-    offsetDays = 0;
-  } else {
-    return null;
-  }
+  const parts = getVietnamDateParts();
 
   const date = new Date(Date.UTC(
-    now.year, now.month - 1, now.day + offsetDays
+    parts.year,
+    parts.month - 1,
+    parts.day
   ));
 
-  const day = String(date.getUTCDate()).padStart(2, "0");
-  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-  const year = date.getUTCFullYear();
+  // Từ 18:00 trở đi: nhận vào ngày mai.
+  // Từ 00:00 đến trước 04:00: nhận trong ngày hôm nay.
+  if (now.totalMinutes >= 18 * 60) {
+    date.setUTCDate(date.getUTCDate() + 1);
+  }
 
   return {
-    iso:`${year}-${month}-${day}`,
-    display:`${day}/${month}/${year}`
+    iso: date.toISOString().slice(0, 10),
+    display: formatDate(date)
   };
 }
 
-function updatePickupDate() {
-  const pickupDate = getPickupDate();
-  document.getElementById("pickupDate").textContent = pickupDate
-    ? "Ngày lấy hàng: " + pickupDate.display
-    : "Ngày lấy hàng: Không xác định";
+function getTotalQuantity() {
+  return groups.reduce((sum, group) => sum + (group.quantity || 0), 0);
 }
 
-/* CỔNG ĐẶT HÀNG */
+function isTestUnlocked() {
+  return Date.now() < testUnlockUntil;
+}
+
+
+/* =========================================================
+   GIỜ NHẬN ĐƠN
+========================================================= */
 
 function isOrderGateOpen() {
-  const time = vietnamTimeParts();
-  const minutes = time.hour * 60 + time.minute;
-  return minutes >= 1080 || minutes < 180;
+  const now = vietnamTimeParts();
+
+  // Mở từ 18:00 đến trước 03:00.
+  return now.totalMinutes >= 18 * 60 ||
+         now.totalMinutes < 3 * 60;
 }
 
 function isOrderAccessAllowed() {
-  return isOrderGateOpen();
+  return isOrderGateOpen() || isTestUnlocked();
 }
 
 function updateOrderGate() {
-  const open = isOrderAccessAllowed();
+  gateOpen = isOrderAccessAllowed();
 
-  document.getElementById("orderScreen").hidden = !open;
-  document.getElementById("gateScreen").hidden = open;
-  document.getElementById("bottomBar").hidden = !open;
+  const orderScreen = document.getElementById("orderScreen");
+  const gateScreen = document.getElementById("gateScreen");
+  const bottomBar = document.getElementById("bottomBar");
 
-  if (!open) {
-    const time = vietnamTimeParts();
-    document.getElementById("gateNextOpening").textContent =
-      time.hour >= 3 && time.hour < 18
-        ? "Cổng sẽ mở lại lúc 18:00 hôm nay."
-        : "Cổng sẽ mở lại lúc 18:00.";
+  orderScreen.style.display = gateOpen ? "block" : "none";
+  gateScreen.classList.toggle("show", !gateOpen);
+  bottomBar.style.display = gateOpen ? "block" : "none";
 
-    productModal.classList.remove("show");
-    confirmModal.classList.remove("show");
+  if (!gateOpen) {
+    document.getElementById("gateMessage").textContent =
+      "Hệ thống nhận đơn từ 18:00 đến trước 03:00. " +
+      "Vui lòng quay lại trong khung giờ nhận đơn.";
+  }
+
+  updatePickupDate();
+}
+
+
+/* =========================================================
+   MỞ KHÓA KIỂM THỬ: 10 LẦN CHẠM
+========================================================= */
+
+function handleGateLockTap() {
+  if (isOrderGateOpen()) return;
+
+  const now = Date.now();
+
+  // Nếu ngắt quãng quá 3 giây thì đếm lại từ đầu.
+  if (now - lastUnlockTap > 3000) {
+    unlockTapCount = 0;
+  }
+
+  lastUnlockTap = now;
+  unlockTapCount++;
+
+  const remaining = TEST_UNLOCK_TAPS - unlockTapCount;
+
+  const hint = document.getElementById("gateTestHint");
+
+  if (remaining > 0) {
+    hint.textContent = "Đã chạm " + unlockTapCount +
+      "/10 lần. Còn " + remaining + " lần.";
+    return;
+  }
+
+  unlockTapCount = 0;
+  testUnlockUntil = Date.now() + TEST_UNLOCK_DURATION;
+
+  hint.innerHTML =
+    '<span class="test-unlocked">Đã mở khóa kiểm thử trong 30 phút.</span>';
+
+  updateOrderGate();
+}
+
+document.getElementById("gateUnlockTrigger")
+  .addEventListener("click", handleGateLockTap);
+
+
+/* =========================================================
+   NGÀY NHẬN
+========================================================= */
+
+function updatePickupDate() {
+  const date = getPickupDate();
+  document.getElementById("pickupDate").value = date.display;
+}
+
+
+/* =========================================================
+   DANH SÁCH SẢN PHẨM
+========================================================= */
+
+function buildProductGrid() {
+  const grid = document.getElementById("productGrid");
+
+  grid.innerHTML = MENU.map(product => {
+    const disabled = getTotalQuantity() >= MAX_TOTAL_QUANTITY;
+
+    return `
+      <button class="product-choice"
+              type="button"
+              ${disabled ? "disabled" : ""}
+              onclick="selectProduct('${product.id}')">
+        <img src="${product.image}"
+             alt="${escapeHTML(product.name)}"
+             onerror="this.style.opacity='.25'">
+        <span>${escapeHTML(product.name)}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function renderProducts() {
+  const list = document.getElementById("productList");
+
+  list.innerHTML = groups.map((group, index) => {
+    const product = MENU.find(item => item.id === group.productId);
+    if (!product) return "";
+
+    const total = getTotalQuantity();
+    const canIncrease =
+      group.quantity < MAX_QUANTITY_PER_ROW &&
+      total < MAX_TOTAL_QUANTITY;
+
+    return `
+      <div class="product-row">
+        <img class="product-thumb"
+             src="${product.image}"
+             alt="${escapeHTML(product.name)}"
+             onerror="this.style.opacity='.2'">
+
+        <div class="product-info">
+          <div class="product-name">
+            ${escapeHTML(product.name)}
+          </div>
+          <div class="product-sub">
+            Số lượng: ${group.quantity}
+          </div>
+          <button class="remove-btn" type="button"
+                  onclick="removeGroup(${index})">
+            Xóa món
+          </button>
+        </div>
+
+        <div class="quantity">
+          <button class="qty-btn" type="button"
+                  onclick="changeQuantity(${index}, -1)">−</button>
+
+          <span class="qty-number">${group.quantity}</span>
+
+          <button class="qty-btn" type="button"
+                  ${canIncrease ? "" : "disabled"}
+                  onclick="changeQuantity(${index}, 1)">+</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const total = getTotalQuantity();
+
+  document.getElementById("quantitySummary").innerHTML =
+    `Tổng số lượng: <strong>${total}/${MAX_TOTAL_QUANTITY} phần</strong>`;
+
+  const addButton = document.getElementById("addProductBtn");
+
+  addButton.disabled =
+    groups.length >= MAX_PRODUCT_ROWS ||
+    total >= MAX_TOTAL_QUANTITY;
+
+  if (groups.length >= MAX_PRODUCT_ROWS) {
+    addButton.textContent = "ĐÃ ĐẠT GIỚI HẠN 3 LOẠI MÓN";
+  } else if (total >= MAX_TOTAL_QUANTITY) {
+    addButton.textContent = "ĐÃ ĐẠT GIỚI HẠN 4 PHẦN";
+  } else {
+    addButton.textContent = "+ THÊM MÓN";
   }
 }
 
-/* KIỂM TRA DỮ LIỆU */
+function addGroup() {
+  if (groups.length >= MAX_PRODUCT_ROWS) {
+    alert("Mỗi đơn chỉ được chọn tối đa 3 loại món.");
+    return;
+  }
+
+  if (getTotalQuantity() >= MAX_TOTAL_QUANTITY) {
+    alert("Mỗi đơn chỉ được đặt tối đa 4 phần.");
+    return;
+  }
+
+  activeGroupIndex = groups.length;
+  openProductModal();
+}
+
+function changeQuantity(index, amount) {
+  const group = groups[index];
+  if (!group) return;
+
+  const nextQuantity = group.quantity + amount;
+
+  if (nextQuantity < 1) return;
+
+  if (nextQuantity > MAX_QUANTITY_PER_ROW) {
+    alert("Mỗi loại món tối đa 3 phần.");
+    return;
+  }
+
+  if (amount > 0 && getTotalQuantity() >= MAX_TOTAL_QUANTITY) {
+    alert("Tổng số lượng đơn hàng không được vượt quá 4 phần.");
+    return;
+  }
+
+  group.quantity = nextQuantity;
+  renderProducts();
+}
+
+function removeGroup(index) {
+  groups.splice(index, 1);
+  renderProducts();
+}
+
+
+/* =========================================================
+   CHỌN SẢN PHẨM
+========================================================= */
+
+function openProductModal() {
+  buildProductGrid();
+  document.getElementById("productModal").classList.add("show");
+}
+
+function closeProductModal() {
+  document.getElementById("productModal").classList.remove("show");
+  activeGroupIndex = null;
+}
+
+function backdropClose(event, modalId) {
+  if (event.target.id === modalId) {
+    document.getElementById(modalId).classList.remove("show");
+    activeGroupIndex = null;
+  }
+}
+
+function selectProduct(productId) {
+  const product = MENU.find(item => item.id === productId);
+  if (!product) return;
+
+  if (getTotalQuantity() >= MAX_TOTAL_QUANTITY) {
+    alert("Đơn hàng đã đạt giới hạn 4 phần.");
+    closeProductModal();
+    return;
+  }
+
+  if (groups.length >= MAX_PRODUCT_ROWS) {
+    alert("Mỗi đơn chỉ được chọn tối đa 3 loại món.");
+    closeProductModal();
+    return;
+  }
+
+  groups.push({
+    productId: product.id,
+    name: product.name,
+    quantity: 1
+  });
+
+  closeProductModal();
+  renderProducts();
+}
+
+
+/* =========================================================
+   KIỂM TRA THÔNG TIN ĐƠN
+========================================================= */
 
 function validatePickupTime() {
-  const input = document.getElementById("pickupTime");
-  const value = input.value;
+  const value = document.getElementById("pickupTime").value;
 
   if (!value) {
-    alert("Vui lòng chọn giờ nhận món.");
-    input.focus();
+    alert("Vui lòng chọn thời gian nhận bánh.");
     return false;
   }
 
-  const [hours, minutes] = value.split(":").map(Number);
-  const total = hours * 60 + minutes;
+  const [hour, minute] = value.split(":").map(Number);
+  const total = hour * 60 + minute;
 
-  if (total < 375 || total > 600) {
-    alert("Giờ nhận món phải từ 06:15 đến 10:00.");
-    input.focus();
+  if (total < 6 * 60 + 15 || total > 10 * 60) {
+    alert("Thời gian nhận bánh phải từ 06:15 đến 10:00.");
     return false;
   }
 
@@ -687,22 +1040,24 @@ function validatePickupTime() {
 function prepareOrder() {
   if (!isOrderAccessAllowed()) {
     updateOrderGate();
-    alert("Cổng đặt hàng đã đóng.");
+    alert("Hiện đang ngoài thời gian nhận đơn.");
     return;
   }
 
-  const name = document.getElementById("customerName").value.trim();
-  const phone = document.getElementById("customerPhone").value.trim();
-  const pickupTime = document.getElementById("pickupTime").value.trim();
+  const customerName =
+    document.getElementById("customerName").value.trim();
 
-  if (name.length < 2) {
-    alert("Vui lòng nhập tên khách hàng.");
+  const customerPhone =
+    document.getElementById("customerPhone").value.trim();
+
+  if (!customerName) {
+    alert("Vui lòng nhập tên người nhận.");
     document.getElementById("customerName").focus();
     return;
   }
 
-  if (!/^0\d{9}$/.test(phone)) {
-    alert("Vui lòng nhập số điện thoại gồm 10 chữ số, bắt đầu bằng số 0.");
+  if (!/^0\d{9}$/.test(customerPhone)) {
+    alert("Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.");
     document.getElementById("customerPhone").focus();
     return;
   }
@@ -714,267 +1069,241 @@ function prepareOrder() {
     return;
   }
 
-  if (groups.length > MAX_ROWS) {
-    alert("Mỗi đơn hàng chỉ được chọn tối đa 3 dòng món.");
+  if (groups.length > MAX_PRODUCT_ROWS ||
+      groups.some(group => group.quantity > MAX_QUANTITY_PER_ROW) ||
+      getTotalQuantity() > MAX_TOTAL_QUANTITY) {
+    alert("Thông tin số lượng món không hợp lệ.");
     return;
   }
 
-  if (groups.some(group => !group.productId)) {
-    alert("Bạn còn dòng món chưa chọn. Vui lòng kiểm tra lại.");
-    return;
-  }
-
-  if (groups.some(group =>
-    !Number.isInteger(group.quantity) ||
-    group.quantity < 1 ||
-    group.quantity > MAX_PER_ROW
-  )) {
-    alert("Mỗi món chỉ được chọn số lượng từ 1 đến 3.");
-    return;
-  }
-
-  if (getTotalQuantity() > MAX_TOTAL) {
-    alert("Tổng số lượng mỗi đơn không được vượt quá 4.");
-    return;
-  }
-
-  const pickupDate = getPickupDate();
-
-  if (!pickupDate) {
-    alert("Không xác định được ngày lấy hàng trong khung giờ hiện tại.");
-    return;
-  }
-
-  const items = groups.map(group => {
-    const product = MENU.find(p => p.id === group.productId);
-    return {
-      productId:product.id,
-      productName:product.name,
-      quantity:group.quantity
-    };
-  });
+  const pickup = getPickupDate();
 
   orderPayload = {
-    customerName:name,
-    customerPhone:phone,
-    pickupTime:pickupTime,
-    pickupDate:pickupDate.iso,
-    pickupDateDisplay:pickupDate.display,
-    items:items,
-    totalQuantity:getTotalQuantity()
+    orderId: createOrderId(),
+    customerName,
+    customerPhone,
+    pickupTime: document.getElementById("pickupTime").value,
+    pickupDate: pickup.iso,
+    pickupDateDisplay: pickup.display,
+    items: groups.map(group => ({
+      productId: group.productId,
+      name: group.name,
+      quantity: group.quantity
+    })),
+    totalQuantity: getTotalQuantity(),
+    createdAt: new Date().toISOString()
   };
 
-  renderConfirmation(orderPayload);
-  clearStatus(document.getElementById("confirmStatus"));
-  confirmModal.classList.add("show");
+  renderConfirmation();
+
+  document.getElementById("orderStatus").className = "status-message";
+  document.getElementById("orderStatus").textContent = "";
+
+  document.getElementById("confirmSubmitBtn").disabled = false;
+  document.getElementById("confirmSubmitBtn").textContent = "XÁC NHẬN ĐẶT";
+
+  document.getElementById("confirmModal").classList.add("show");
 }
 
-/* XÁC NHẬN */
+function createOrderId() {
+  if (window.crypto && crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
 
-function renderConfirmation(order) {
-  const content = document.getElementById("confirmContent");
+  return "TSF-" + Date.now() + "-" +
+    Math.random().toString(36).slice(2, 9).toUpperCase();
+}
 
-  const itemHTML = order.items.map(item => `
+function renderConfirmation() {
+  const itemsHTML = orderPayload.items.map(item => `
     <div class="confirm-line">
-      <span>${escapeHTML(item.productName)}</span>
-      <strong>× ${item.quantity}</strong>
+      <span>${escapeHTML(item.name)}</span>
+      <strong>${item.quantity} phần</strong>
     </div>
   `).join("");
 
-  content.innerHTML = `
+  document.getElementById("confirmationContent").innerHTML = `
     <div class="confirm-line">
-      <span>Khách hàng</span>
-      <strong>${escapeHTML(order.customerName)}</strong>
+      <span>Người nhận</span>
+      <strong>${escapeHTML(orderPayload.customerName)}</strong>
     </div>
+
     <div class="confirm-line">
       <span>Số điện thoại</span>
-      <strong>${escapeHTML(order.customerPhone)}</strong>
+      <strong>${escapeHTML(orderPayload.customerPhone)}</strong>
     </div>
+
     <div class="confirm-line">
-      <span>Giờ nhận món</span>
-      <strong>${escapeHTML(order.pickupTime)}</strong>
+      <span>Ngày nhận</span>
+      <strong>${escapeHTML(orderPayload.pickupDateDisplay)}</strong>
     </div>
+
     <div class="confirm-line">
-      <span>Ngày lấy hàng</span>
-      <strong>${escapeHTML(order.pickupDateDisplay)}</strong>
+      <span>Giờ nhận</span>
+      <strong>${escapeHTML(orderPayload.pickupTime)}</strong>
     </div>
-    <div style="font-weight:800;margin-top:18px">Danh sách món</div>
-    ${itemHTML}
-    <div class="confirm-line">
-      <span>Tổng số lượng</span>
-      <strong>${order.totalQuantity} sản phẩm</strong>
+
+    <div style="margin-top:14px;font-weight:800">Chi tiết đơn hàng</div>
+
+    ${itemsHTML}
+
+    <div class="confirm-line" style="margin-top:5px">
+      <span><strong>Tổng số lượng</strong></span>
+      <strong style="color:var(--orange-dark)">
+        ${orderPayload.totalQuantity} phần
+      </strong>
     </div>
   `;
 }
 
 function closeConfirmModal() {
-  if (isSubmitting) return;
-  confirmModal.classList.remove("show");
+  if (pendingRequestId) return;
+  document.getElementById("confirmModal").classList.remove("show");
 }
 
-/* GỬI ĐƠN ĐẾN APPS SCRIPT */
 
-function createRequestId() {
-  if (window.crypto && crypto.randomUUID) {
-    return crypto.randomUUID();
-  }
-
-  return "BS-" + Date.now() + "-" +
-    Math.random().toString(36).slice(2, 10);
-}
-
-function setSubmitting(value) {
-  isSubmitting = value;
-
-  const button = document.getElementById("confirmSubmitBtn");
-  button.disabled = value;
-  button.textContent = value ? "ĐANG GỬI..." : "Xác nhận";
-}
+/* =========================================================
+   GỬI ĐƠN ĐẾN GOOGLE APPS SCRIPT
+   Sử dụng form POST + iframe để tránh vấn đề CORS.
+========================================================= */
 
 function confirmOrder() {
-  if (isSubmitting || !orderPayload) return;
+  if (!orderPayload || pendingRequestId) return;
 
   if (!isOrderAccessAllowed()) {
-    closeConfirmModal();
-    updateOrderGate();
-    alert("Cổng đặt hàng đã đóng. Đơn hàng chưa được gửi.");
+    alert("Đã hết thời gian nhận đơn. Vui lòng kiểm tra lại.");
     return;
   }
 
-  // Giữ nguyên mã yêu cầu nếu người dùng phải thử gửi lại.
-  if (!pendingRequestId) pendingRequestId = createRequestId();
+  const button = document.getElementById("confirmSubmitBtn");
+  const status = document.getElementById("orderStatus");
 
-  const payload = {
-    requestId:pendingRequestId,
-    customerName:orderPayload.customerName,
-    customerPhone:orderPayload.customerPhone,
-    pickupTime:orderPayload.pickupTime,
-    pickupDate:orderPayload.pickupDate,
-    items:orderPayload.items
-  };
+  button.disabled = true;
+  button.textContent = "ĐANG GỬI ĐƠN...";
 
-  setSubmitting(true);
-  clearStatus(document.getElementById("confirmStatus"));
+  status.className = "status-message show";
+  status.textContent = "Đang gửi đơn hàng đến cửa hàng. Vui lòng chờ...";
+
+  const requestId = orderPayload.orderId;
+  pendingRequestId = requestId;
+
+  const iframe = document.getElementById("tascusResponseFrame");
 
   const form = document.createElement("form");
   form.method = "POST";
   form.action = API_URL;
-  form.target = "backendFrame";
+  form.target = "tascusResponseFrame";
+  form.enctype = "application/x-www-form-urlencoded";
   form.style.display = "none";
 
-  const input = document.createElement("input");
-  input.type = "hidden";
-  input.name = "payload";
-  input.value = JSON.stringify(payload);
+  const payloadInput = document.createElement("input");
+  payloadInput.type = "hidden";
+  payloadInput.name = "payload";
+  payloadInput.value = JSON.stringify({
+    ...orderPayload,
+    requestId
+  });
 
-  form.appendChild(input);
+  form.appendChild(payloadInput);
   document.body.appendChild(form);
 
-  const submitTime = Date.now();
-
-  try {
-    form.submit();
-  } catch (error) {
-    document.body.removeChild(form);
-    setSubmitting(false);
-    showStatus(
-      document.getElementById("confirmStatus"),
-      "Không gửi được yêu cầu. Vui lòng thử lại.",
-      "error"
-    );
-    return;
-  }
-
-  document.body.removeChild(form);
-
-  clearTimeout(requestTimeout);
   requestTimeout = setTimeout(() => {
-    if (!isSubmitting) return;
+    if (pendingRequestId !== requestId) return;
 
-    setSubmitting(false);
+    pendingRequestId = null;
+    button.disabled = false;
+    button.textContent = "THỬ GỬI LẠI";
 
-    showStatus(
-      document.getElementById("confirmStatus"),
-      "Chưa nhận được phản hồi từ máy chủ. Đơn có thể đã được lưu. Hãy thử xác nhận lại, hệ thống sẽ dùng cùng mã yêu cầu để tránh tạo đơn trùng.",
-      "error"
-    );
+    status.className = "status-message show error";
+    status.textContent =
+      "Chưa nhận được phản hồi từ máy chủ. " +
+      "Đơn chưa được xác nhận trên giao diện. " +
+      "Ông có thể thử gửi lại. Mã đơn: " + requestId;
+
+    form.remove();
   }, 30000);
+
+  form.submit();
+
+  setTimeout(() => form.remove(), 3000);
 }
 
-/* NHẬN KẾT QUẢ TỪ APPS SCRIPT */
+
+/* =========================================================
+   NHẬN PHẢN HỒI TỪ APPS SCRIPT
+========================================================= */
 
 window.addEventListener("message", function(event) {
-  if (event.source !== backendFrame.contentWindow) return;
+  const iframe = document.getElementById("tascusResponseFrame");
 
-  const message = event.data;
+  if (event.source !== iframe.contentWindow) return;
 
-  if (!message || message.type !== "TASCUS_ORDER_RESULT") return;
-  if (message.requestId !== pendingRequestId) return;
+  const data = event.data;
+
+  if (!data || data.type !== "TASCUS_ORDER_RESULT") return;
+  if (!pendingRequestId || data.requestId !== pendingRequestId) return;
 
   clearTimeout(requestTimeout);
-  setSubmitting(false);
+  pendingRequestId = null;
 
-  const result = message.data || {};
+  const button = document.getElementById("confirmSubmitBtn");
+  const status = document.getElementById("orderStatus");
 
-  if (result.ok && result.saved) {
-    if (result.notified) {
-      alert(
-        "ĐẶT HÀNG THÀNH CÔNG!\n\n" +
-        "Mã đơn: " + (result.orderId || "") +
-        "\nĐơn hàng đã được ghi nhận."
-      );
-    } else {
-      alert(
-        "ĐƠN HÀNG ĐÃ ĐƯỢC LƯU!\n\n" +
-        "Mã đơn: " + (result.orderId || "") +
-        "\nTuy nhiên hệ thống chưa gửi được thông báo Zalo. Cửa hàng cần kiểm tra."
-      );
-    }
+  if (data.success) {
+    button.disabled = true;
+    button.textContent = "ĐÃ GỬI ĐƠN";
 
-    confirmModal.classList.remove("show");
+    status.className = "status-message show success";
+    status.textContent =
+      "Đặt hàng thành công! Mã đơn: " +
+      (data.orderId || orderPayload.orderId) +
+      ". Cửa hàng đã nhận được thông tin đơn hàng.";
 
-    groups = [];
-    orderPayload = null;
-    pendingRequestId = null;
+    // Chỉ xóa giỏ hàng sau khi máy chủ xác nhận thành công.
+    setTimeout(() => {
+      document.getElementById("confirmModal").classList.remove("show");
 
-    document.getElementById("customerName").value = "";
-    document.getElementById("customerPhone").value = "";
-    document.getElementById("pickupTime").value = "07:30";
+      groups = [];
+      orderPayload = null;
 
-    renderProducts();
-    updatePickupDate();
+      document.getElementById("customerName").value = "";
+      document.getElementById("customerPhone").value = "";
+      document.getElementById("pickupTime").value = "07:00";
+
+      renderProducts();
+      updatePickupDate();
+    }, 2500);
 
   } else {
-    showStatus(
-      document.getElementById("confirmStatus"),
-      result.message || "Không thể gửi đơn hàng. Vui lòng thử lại.",
-      "error"
-    );
+    button.disabled = false;
+    button.textContent = "THỬ GỬI LẠI";
+
+    status.className = "status-message show error";
+    status.textContent =
+      data.message || "Máy chủ không thể xử lý đơn hàng. Vui lòng thử lại.";
   }
 });
 
-/* KHỞI TẠO */
 
-document.getElementById("addProductBtn")
-  .addEventListener("click", addGroup);
+/* =========================================================
+   KHỞI TẠO
+========================================================= */
 
-document.getElementById("submitOrderBtn")
-  .addEventListener("click", prepareOrder);
+document.getElementById("pickupTime")
+  .addEventListener("change", validatePickupTime);
 
-document.getElementById("confirmSubmitBtn")
-  .addEventListener("click", confirmOrder);
+document.getElementById("customerPhone")
+  .addEventListener("input", function() {
+    this.value = this.value.replace(/\D/g, "").slice(0, 10);
+  });
 
-document.getElementById("cancelConfirmBtn")
-  .addEventListener("click", closeConfirmModal);
-
-buildProductGrid();
 renderProducts();
 updatePickupDate();
 updateOrderGate();
 
-setInterval(updateOrderGate, 5000);
-setInterval(updatePickupDate, 30000);
-</script>
+// Cập nhật trạng thái giờ nhận đơn định kỳ.
+setInterval(updateOrderGate, 15000);
 
+</script>
 </body>
 </html>
