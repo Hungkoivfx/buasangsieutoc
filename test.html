@@ -1,0 +1,1082 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f47b20">
+<title>Bữa sáng siêu tốc | Tascus Food 69 Khương Trung</title>
+
+<style>
+:root {
+  --orange: #f47b20;
+  --orange-dark: #d95e12;
+  --cream: #fff8ed;
+  --ink: #38291f;
+  --muted: #88776b;
+  --green: #27834c;
+  --red: #c74736;
+  --card: #fffdf9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: #f7e9d9;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: #fff3e4;
+  background-image: url("/image/body.png");
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.page {
+  width: 100%;
+  max-width: 520px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 14px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.header-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.heading {
+  text-align: center;
+  padding: 8px 8px 18px;
+}
+
+.heading h1 {
+  margin: 0 0 7px;
+  color: var(--orange-dark);
+  font-size: clamp(23px, 6vw, 30px);
+  line-height: 1.2;
+  font-weight: 900;
+  letter-spacing: -.5px;
+}
+
+.heading p {
+  margin: 4px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.lock-area {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+.lock-trigger {
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lock-trigger img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gate-message {
+  display: none;
+  width: 100%;
+  margin: 0 auto 18px;
+  text-align: center;
+}
+
+.gate-message img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.gate-message.visible {
+  display: block;
+}
+
+.gate-message-text {
+  margin: 8px 0 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.9);
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.section {
+  margin: 14px 0;
+  padding: 17px;
+  border: 1px solid rgba(214, 137, 67, .22);
+  border-radius: 19px;
+  background: rgba(255,253,249,.94);
+  box-shadow: 0 5px 18px rgba(103, 65, 31, .07);
+}
+
+.section-title {
+  margin: 0 0 13px;
+  color: var(--orange-dark);
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.section-note {
+  margin: -7px 0 13px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.product-list {
+  display: grid;
+  gap: 10px;
+}
+
+.product {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 11px;
+  padding: 9px;
+  border: 1px solid #f0e2d4;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.product img {
+  display: block;
+  width: 82px;
+  height: 76px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #f5eadf;
+}
+
+.product-name {
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 800;
+}
+
+.product-control {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.qty-btn {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff0df;
+  color: var(--orange-dark);
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.qty-value {
+  min-width: 15px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.field {
+  margin: 13px 0;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid #e8d7c7;
+  border-radius: 11px;
+  outline: none;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.field input:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(244,123,32,.12);
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff2e3;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.summary strong {
+  color: var(--orange-dark);
+}
+
+.submit-btn {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 14px;
+  padding: 13px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: 0 4px 0 #d85e16;
+}
+
+.submit-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #d85e16;
+}
+
+.submit-btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.status {
+  display: none;
+  margin-top: 13px;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 700;
+  text-align: center;
+}
+
+.status.visible {
+  display: block;
+}
+
+.status.info {
+  background: #fff3df;
+  color: #9b5a12;
+}
+
+.status.success {
+  background: #e8f6ec;
+  color: #207344;
+}
+
+.status.error {
+  background: #ffeded;
+  color: #b52f2f;
+}
+
+.footer-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 20px auto 0;
+  object-fit: contain;
+}
+
+.footer-copy {
+  padding: 8px 0 15px;
+  color: #806e60;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(35, 25, 18, .55);
+}
+
+.modal-backdrop.visible {
+  display: flex;
+}
+
+.modal {
+  width: 100%;
+  max-width: 390px;
+  padding: 21px;
+  border-radius: 20px;
+  background: #fffdf9;
+  box-shadow: 0 15px 50px rgba(0,0,0,.2);
+}
+
+.modal h2 {
+  margin: 0 0 10px;
+  color: var(--orange-dark);
+  font-size: 19px;
+}
+
+.modal-content {
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.modal-actions button {
+  flex: 1;
+  min-height: 43px;
+  border: 0;
+  border-radius: 11px;
+  font-weight: 800;
+}
+
+.cancel-btn {
+  background: #f1e8df;
+  color: #66564a;
+}
+
+.confirm-btn {
+  background: var(--orange);
+  color: white;
+}
+
+@media (max-width: 360px) {
+  .page {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .section {
+    padding: 13px;
+  }
+
+  .product {
+    grid-template-columns: 68px minmax(0,1fr) auto;
+    gap: 8px;
+  }
+
+  .product img {
+    width: 68px;
+    height: 68px;
+  }
+
+  .qty-btn {
+    width: 29px;
+    height: 29px;
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+  <img class="header-art" src="/image/header.png" alt="">
+
+  <header class="heading">
+    <h1>BỮA SÁNG SIÊU TỐC</h1>
+    <p>Đặt trước hôm nay · Nhận bánh sáng mai</p>
+    <p>Áp dụng tại chi nhánh Tascus Food 69 Khương Trung</p>
+  </header>
+
+  <div class="lock-area">
+    <button
+      type="button"
+      class="lock-trigger"
+      id="gateUnlockTrigger"
+      aria-label="Trạng thái nhận đơn">
+      <img src="/image/lock.png" alt="">
+    </button>
+  </div>
+
+  <div class="gate-message" id="gateMessage">
+    <img src="/image/message.png" alt="">
+    <p class="gate-message-text" id="gateMessageText"></p>
+  </div>
+
+  <section id="orderScreen">
+
+    <section class="section">
+      <h2 class="section-title">🍔 Chọn món ăn sáng</h2>
+      <p class="section-note">
+        Chọn món và điều chỉnh số lượng. Tổng đơn tối đa 4 phần.
+      </p>
+
+      <div class="product-list" id="productList"></div>
+
+      <div class="summary">
+        <span>Tổng số lượng</span>
+        <strong id="totalQuantity">0 / 4 phần</strong>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">📝 Thông tin nhận bánh</h2>
+
+      <div class="field">
+        <label for="customerName">Họ và tên</label>
+        <input
+          id="customerName"
+          type="text"
+          maxlength="80"
+          autocomplete="name"
+          placeholder="Nhập họ tên của bạn">
+      </div>
+
+      <div class="field">
+        <label for="customerPhone">Số điện thoại</label>
+        <input
+          id="customerPhone"
+          type="tel"
+          inputmode="tel"
+          maxlength="13"
+          autocomplete="tel"
+          placeholder="Ví dụ: 09xxxxxxxx">
+      </div>
+
+      <div class="field">
+        <label for="pickupTime">Thời gian nhận bánh</label>
+        <input
+          id="pickupTime"
+          type="time"
+          min="06:15"
+          max="10:00"
+          value="07:00">
+      </div>
+
+      <div class="summary">
+        <span>Ngày nhận bánh</span>
+        <strong id="pickupDate">Đang xác định...</strong>
+      </div>
+
+      <button class="submit-btn" id="submitOrder">
+        ĐẶT &amp; XÁC NHẬN BÁNH
+      </button>
+
+      <div class="status" id="orderStatus"></div>
+    </section>
+
+  </section>
+
+  <img class="footer-art" src="/image/footer.png" alt="">
+  <div class="footer-copy">
+    Tascus Food · 69 Khương Trung<br>
+    Cảm ơn bạn đã đặt bữa sáng cùng chúng tôi.
+  </div>
+
+</main>
+
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <h2>Xác nhận đơn hàng</h2>
+    <div class="modal-content" id="confirmContent"></div>
+    <div class="modal-actions">
+      <button class="cancel-btn" id="cancelConfirm">Kiểm tra lại</button>
+      <button class="confirm-btn" id="acceptConfirm">Xác nhận đặt</button>
+    </div>
+  </div>
+</div>
+
+<iframe
+  name="tascusResponseFrame"
+  id="tascusResponseFrame"
+  title="Order response"
+  style="display:none">
+</iframe>
+
+<form
+  id="orderPostForm"
+  method="POST"
+  target="tascusResponseFrame"
+  action="https://script.google.com/macros/s/AKfycbxya8UFE6Jxwv5K3q2NngplZvu_9mbxj5V0XK4DXvbqoNm3xMoYY8rPJbKHLm6if3hf/exec"
+  style="display:none">
+  <input type="hidden" name="payload" id="payloadInput">
+</form>
+
+<script>
+"use strict";
+
+/* =========================
+   CẤU HÌNH
+========================= */
+
+const API_URL =
+  "https://script.google.com/macros/s/AKfycbxya8UFE6Jxwv5K3q2NngplZvu_9mbxj5V0XK4DXvbqoNm3xMoYY8rPJbKHLm6if3hf/exec";
+
+const MAX_TOTAL = 4;
+const MAX_ROWS = 3;
+const MAX_PER_PRODUCT = 3;
+
+const TEST_UNLOCK_TAPS = 10;
+const TEST_UNLOCK_DURATION = 30 * 60 * 1000;
+
+const MENU = [
+  {
+    id: "bo-tieu-den",
+    name: "Bánh mì bò tiêu đen",
+    image: "images/banh-mi-bo-tieu-den.jpg"
+  },
+  {
+    id: "heo-xa-xiu",
+    name: "Bánh mì heo xá xíu",
+    image: "images/banh-mi-heo-xa-xiu.jpg"
+  },
+  {
+    id: "sandwich-xuc-xich",
+    name: "Sandwich phô mai xúc xích",
+    image: "images/sandwich-pho-mai-xuc-xich.jpg"
+  },
+  {
+    id: "sandwich-jambon",
+    name: "Sandwich jambon phô mai",
+    image: "images/sandwich-jambon-pho-mai.jpg"
+  },
+  {
+    id: "my-y",
+    name: "Mỳ Ý",
+    image: "images/my-y.jpg"
+  }
+];
+
+/* =========================
+   TRẠNG THÁI
+========================= */
+
+const quantities = Object.fromEntries(
+  MENU.map(item => [item.id, 0])
+);
+
+let isSubmitting = false;
+let currentRequestId = null;
+let requestTimeout = null;
+let pendingPayload = null;
+
+let unlockTapCount = 0;
+let unlockResetTimer = null;
+let testUnlockedUntil = 0;
+
+/* =========================
+   DOM
+========================= */
+
+const productList = document.getElementById("productList");
+const totalQuantityEl = document.getElementById("totalQuantity");
+const orderStatus = document.getElementById("orderStatus");
+const submitButton = document.getElementById("submitOrder");
+
+const customerName = document.getElementById("customerName");
+const customerPhone = document.getElementById("customerPhone");
+const pickupTime = document.getElementById("pickupTime");
+
+const confirmModal = document.getElementById("confirmModal");
+const confirmContent = document.getElementById("confirmContent");
+
+const orderForm = document.getElementById("orderPostForm");
+const payloadInput = document.getElementById("payloadInput");
+
+const iframe = document.getElementById("tascusResponseFrame");
+
+/* =========================
+   TIỆN ÍCH
+========================= */
+
+function pad(number) {
+  return String(number).padStart(2, "0");
+}
+
+function getVietnamNow() {
+  return new Date(
+    new Date().toLocaleString("en-US", {
+      timeZone: "Asia/Ho_Chi_Minh"
+    })
+  );
+}
+
+function formatDate(date) {
+  return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`;
+}
+
+function getPickupDate() {
+  const now = getVietnamNow();
+  const date = new Date(now);
+
+  if (now.getHours() >= 18) {
+    date.setDate(date.getDate() + 1);
+  }
+
+  return date;
+}
+
+function getOrderWindow() {
+  const now = getVietnamNow();
+  const hour = now.getHours();
+
+  return hour >= 18 || hour < 3;
+}
+
+function isTestUnlocked() {
+  return Date.now() < testUnlockedUntil;
+}
+
+function canPlaceOrder() {
+  return getOrderWindow() || isTestUnlocked();
+}
+
+function getTotalQuantity() {
+  return Object.values(quantities).reduce(
+    (sum, quantity) => sum + quantity,
+    0
+  );
+}
+
+function getSelectedProducts() {
+  return MENU
+    .filter(item => quantities[item.id] > 0)
+    .map(item => ({
+      id: item.id,
+      name: item.name,
+      quantity: quantities[item.id]
+    }));
+}
+
+function showStatus(message, type = "info") {
+  orderStatus.textContent = message;
+  orderStatus.className = `status visible ${type}`;
+}
+
+function hideStatus() {
+  orderStatus.className = "status";
+  orderStatus.textContent = "";
+}
+
+/* =========================
+   NGÀY NHẬN BÁNH
+========================= */
+
+function updatePickupDate() {
+  document.getElementById("pickupDate").textContent =
+    formatDate(getPickupDate());
+}
+
+/* =========================
+   HIỂN THỊ MENU
+========================= */
+
+function renderMenu() {
+  productList.innerHTML = "";
+
+  MENU.forEach(item => {
+    const product = document.createElement("div");
+    product.className = "product";
+
+    const image = document.createElement("img");
+    image.src = item.image;
+    image.alt = item.name;
+    image.loading = "lazy";
+
+    const name = document.createElement("div");
+    name.className = "product-name";
+    name.textContent = item.name;
+
+    const controls = document.createElement("div");
+    controls.className = "product-control";
+
+    const minus = document.createElement("button");
+    minus.type = "button";
+    minus.className = "qty-btn";
+    minus.textContent = "−";
+    minus.setAttribute("aria-label", `Giảm ${item.name}`);
+
+    const value = document.createElement("span");
+    value.className = "qty-value";
+    value.id = `qty-${item.id}`;
+    value.textContent = quantities[item.id];
+
+    const plus = document.createElement("button");
+    plus.type = "button";
+    plus.className = "qty-btn";
+    plus.textContent = "+";
+    plus.setAttribute("aria-label", `Tăng ${item.name}`);
+
+    minus.addEventListener("click", () => changeQuantity(item.id, -1));
+    plus.addEventListener("click", () => changeQuantity(item.id, 1));
+
+    controls.append(minus, value, plus);
+    product.append(image, name, controls);
+    productList.appendChild(product);
+  });
+
+  updateQuantityDisplay();
+}
+
+function changeQuantity(productId, change) {
+  if (isSubmitting) return;
+
+  const current = quantities[productId];
+  const next = current + change;
+
+  if (next < 0 || next > MAX_PER_PRODUCT) return;
+
+  const total = getTotalQuantity();
+
+  if (change > 0) {
+    if (total >= MAX_TOTAL) {
+      showStatus("Mỗi đơn hàng chỉ được đặt tối đa 4 phần.", "error");
+      return;
+    }
+
+    const selectedRows = getSelectedProducts().length;
+
+    if (current === 0 && selectedRows >= MAX_ROWS) {
+      showStatus("Mỗi đơn hàng chỉ được chọn tối đa 3 loại món.", "error");
+      return;
+    }
+  }
+
+  quantities[productId] = next;
+  hideStatus();
+  updateQuantityDisplay();
+}
+
+function updateQuantityDisplay() {
+  MENU.forEach(item => {
+    const element = document.getElementById(`qty-${item.id}`);
+    if (element) {
+      element.textContent = quantities[item.id];
+    }
+  });
+
+  totalQuantityEl.textContent =
+    `${getTotalQuantity()} / ${MAX_TOTAL} phần`;
+}
+
+/* =========================
+   CỔNG NHẬN ĐƠN
+========================= */
+
+function updateGate() {
+  const message = document.getElementById("gateMessage");
+  const messageText = document.getElementById("gateMessageText");
+
+  if (canPlaceOrder()) {
+    message.classList.remove("visible");
+    document.getElementById("orderScreen").style.display = "";
+    submitButton.disabled = false;
+    return;
+  }
+
+  message.classList.add("visible");
+  document.getElementById("orderScreen").style.display = "none";
+
+  messageText.textContent =
+    "Hiện chưa nhận đơn. Vui lòng quay lại trong khung giờ đặt bánh từ 18:00 đến 03:00.";
+}
+
+document
+  .getElementById("gateUnlockTrigger")
+  .addEventListener("click", () => {
+    unlockTapCount++;
+
+    clearTimeout(unlockResetTimer);
+
+    unlockResetTimer = setTimeout(() => {
+      unlockTapCount = 0;
+    }, 3000);
+
+    if (unlockTapCount >= TEST_UNLOCK_TAPS) {
+      unlockTapCount = 0;
+      testUnlockedUntil = Date.now() + TEST_UNLOCK_DURATION;
+
+      updateGate();
+
+      showStatus(
+        "Đã mở chế độ kiểm thử trong 30 phút.",
+        "success"
+      );
+
+      setTimeout(updateGate, TEST_UNLOCK_DURATION);
+    }
+  });
+
+/* =========================
+   KIỂM TRA DỮ LIỆU
+========================= */
+
+function validateOrder() {
+  const name = customerName.value.trim();
+  const phone = customerPhone.value.trim().replace(/\s/g, "");
+  const time = pickupTime.value;
+
+  if (!canPlaceOrder()) {
+    return "Hiện chưa nhận đơn.";
+  }
+
+  if (!name) {
+    return "Vui lòng nhập họ và tên.";
+  }
+
+  if (!/^(0\d{9}|\+84\d{9})$/.test(phone)) {
+    return "Số điện thoại không hợp lệ.";
+  }
+
+  if (!time) {
+    return "Vui lòng chọn thời gian nhận bánh.";
+  }
+
+  if (time < "06:15" || time > "10:00") {
+    return "Thời gian nhận bánh phải từ 06:15 đến 10:00.";
+  }
+
+  const total = getTotalQuantity();
+  const products = getSelectedProducts();
+
+  if (total < 1) {
+    return "Vui lòng chọn ít nhất một món.";
+  }
+
+  if (total > MAX_TOTAL) {
+    return "Tổng số lượng không được vượt quá 4 phần.";
+  }
+
+  if (products.length > MAX_ROWS) {
+    return "Mỗi đơn hàng chỉ được chọn tối đa 3 loại món.";
+  }
+
+  return null;
+}
+
+/* =========================
+   TẠO ĐƠN HÀNG
+========================= */
+
+function createOrderPayload() {
+  const now = getVietnamNow();
+
+  const orderId =
+    "BS" +
+    now.getFullYear() +
+    pad(now.getMonth() + 1) +
+    pad(now.getDate()) +
+    "-" +
+    pad(now.getHours()) +
+    pad(now.getMinutes()) +
+    pad(now.getSeconds()) +
+    "-" +
+    Math.random().toString(36).slice(2, 7).toUpperCase();
+
+  return {
+    requestId: orderId,
+    orderId: orderId,
+    customerName: customerName.value.trim(),
+    customerPhone: customerPhone.value.trim().replace(/\s/g, ""),
+    pickupDate: formatDate(getPickupDate()),
+    pickupTime: pickupTime.value,
+    products: getSelectedProducts(),
+    totalQuantity: getTotalQuantity(),
+    createdAt: now.toISOString(),
+    source: "web"
+  };
+}
+
+/* =========================
+   XÁC NHẬN ĐƠN
+========================= */
+
+function openConfirmation() {
+  const error = validateOrder();
+
+  if (error) {
+    showStatus(error, "error");
+    return;
+  }
+
+  const products = getSelectedProducts();
+
+  const lines = products.map(product =>
+    `${product.name} × ${product.quantity}`
+  );
+
+  confirmContent.textContent =
+    `Người nhận: ${customerName.value.trim()}\n` +
+    `Điện thoại: ${customerPhone.value.trim()}\n` +
+    `Ngày nhận: ${formatDate(getPickupDate())}\n` +
+    `Giờ nhận: ${pickupTime.value}\n\n` +
+    lines.join("\n") +
+    `\n\nTổng cộng: ${getTotalQuantity()} phần`;
+
+  confirmModal.classList.add("visible");
+}
+
+submitButton.addEventListener("click", openConfirmation);
+
+document
+  .getElementById("cancelConfirm")
+  .addEventListener("click", () => {
+    confirmModal.classList.remove("visible");
+  });
+
+/* =========================
+   GỬI ĐƠN
+========================= */
+
+function setSubmitting(value) {
+  isSubmitting = value;
+  submitButton.disabled = value;
+  submitButton.textContent = value
+    ? "ĐANG GỬI ĐƠN..."
+    : "ĐẶT & XÁC NHẬN BÁNH";
+}
+
+function submitOrder() {
+  if (isSubmitting) return;
+
+  const error = validateOrder();
+
+  if (error) {
+    confirmModal.classList.remove("visible");
+    showStatus(error, "error");
+    return;
+  }
+
+  pendingPayload = createOrderPayload();
+  currentRequestId = pendingPayload.requestId;
+
+  payloadInput.value = JSON.stringify(pendingPayload);
+
+  confirmModal.classList.remove("visible");
+  setSubmitting(true);
+
+  showStatus(
+    "Đang gửi đơn hàng. Vui lòng không đóng trang...",
+    "info"
+  );
+
+  clearTimeout(requestTimeout);
+
+  requestTimeout = setTimeout(() => {
+    if (!isSubmitting) return;
+
+    setSubmitting(false);
+
+    showStatus(
+      "Chưa nhận được phản hồi từ hệ thống. Đơn có thể đã được ghi nhận. Vui lòng kiểm tra với cửa hàng trước khi đặt lại để tránh trùng đơn.",
+      "error"
+    );
+  }, 30000);
+
+  orderForm.action = API_URL;
+  orderForm.submit();
+}
+
+document
+  .getElementById("acceptConfirm")
+  .addEventListener("click", submitOrder);
+
+/* =========================
+   NHẬN PHẢN HỒI TỪ APPS SCRIPT
+========================= */
+
+window.addEventListener("message", event => {
+  if (event.source !== iframe.contentWindow) return;
+
+  const data = event.data;
+
+  if (!data || data.type !== "TASCUS_ORDER_RESULT") return;
+  if (data.requestId !== currentRequestId) return;
+
+  clearTimeout(requestTimeout);
+  setSubmitting(false);
+
+  if (data.success) {
+    showStatus(
+      data.message || "Đặt hàng thành công!",
+      "success"
+    );
+
+    Object.keys(quantities).forEach(id => {
+      quantities[id] = 0;
+    });
+
+    customerName.value = "";
+    customerPhone.value = "";
+    pickupTime.value = "07:00";
+
+    updateQuantityDisplay();
+
+    pendingPayload = null;
+    currentRequestId = null;
+  } else {
+    showStatus(
+      data.message || "Không thể gửi đơn hàng. Vui lòng thử lại.",
+      "error"
+    );
+  }
+});
+
+/* =========================
+   KHỞI TẠO
+========================= */
+
+renderMenu();
+updatePickupDate();
+updateGate();
+
+setInterval(() => {
+  updatePickupDate();
+  updateGate();
+}, 30000);
+</script>
+
+</body>
+</html>
