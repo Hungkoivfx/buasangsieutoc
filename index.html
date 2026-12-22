@@ -5,135 +5,552 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f47721">
+<meta name="description" content="Bữa sáng siêu tốc - Đặt trước hôm nay, nhận bánh sáng mai tại Tascus Food 69 Khương Trung.">
 <title>Bữa sáng siêu tốc | Tascus Food 69 Khương Trung</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
   --orange: #f47721;
-  --orange-dark: #df6414;
-  --cream: #fff8f1;
-  --text: #292929;
-  --muted: #777;
-  --line: #eee2d7;
+  --orange-dark: #e85d0b;
+  --orange-light: #ffad42;
+  --cream: #fff4e5;
+  --cream-deep: #ffe7c9;
+  --brown: #4a1c0c;
+  --text: #34302d;
+  --muted: #77716c;
+  --line: #f2d7bb;
   --green: #25834b;
   --red: #c83d32;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
-  background: #f5f5f5;
+  min-height: 100vh;
+  background: var(--cream);
   color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 button, input {
   font: inherit;
 }
 
-button { cursor: pointer; }
+button {
+  cursor: pointer;
+}
 
 .page {
+  position: relative;
   width: 100%;
   max-width: 520px;
   min-height: 100vh;
-  margin: auto;
-  background: white;
+  margin: 0 auto;
   padding-bottom: 105px;
-  box-shadow: 0 0 25px #0000000b;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 0 30%, #ffe4bd 0, transparent 17%),
+    radial-gradient(circle at 100% 43%, #ffe7c9 0, transparent 16%),
+    linear-gradient(180deg, #fff2df 0%, #fffaf4 48%, #fff0dc 100%);
 }
 
-.header {
-  padding: 25px 20px 22px;
+/* =========================
+   HEADER
+========================= */
+
+.brand-header {
+  position: relative;
+  min-height: 170px;
+  padding: 27px 18px 23px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   color: white;
-  background: var(--orange);
+  text-align: center;
+  background: linear-gradient(115deg, #ff941f 0%, #ff790d 55%, #f45b08 100%);
+  border-radius: 0 0 30px 30px;
+  box-shadow: 0 8px 20px #d95b1525;
+}
+
+.brand-header::before,
+.brand-header::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 2px solid #ffffff25;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.brand-header::before {
+  left: -85px;
+  top: -80px;
+}
+
+.brand-header::after {
+  right: -95px;
+  bottom: -105px;
+}
+
+.brand-name {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: clamp(34px, 9vw, 43px);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -2px;
+  text-shadow: 0 3px 0 #a9440b25;
+}
+
+.brand-tagline {
+  position: relative;
+  z-index: 1;
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .1px;
+}
+
+.brand-decoration {
+  position: absolute;
+  z-index: 0;
+  width: 75px;
+  height: 75px;
+  opacity: .23;
+  stroke: white;
+  fill: none;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.brand-decoration.left {
+  left: 12px;
+  top: 38px;
+  transform: rotate(-15deg);
+}
+
+.brand-decoration.right {
+  right: 12px;
+  top: 34px;
+  transform: rotate(12deg);
+}
+
+/* =========================
+   CAMPAIGN TITLE
+========================= */
+
+.campaign {
+  position: relative;
+  z-index: 1;
+  margin: 20px 15px 0;
   text-align: center;
 }
 
-.header h1 {
+.campaign-title {
+  position: relative;
+  padding: 17px 10px 18px;
+  color: white;
+  background: linear-gradient(110deg, #ff9b21, #ff780c 65%, #f65d08);
+  border-radius: 23px 23px 18px 18px;
+  box-shadow: 0 7px 15px #e66b1e26;
+}
+
+.campaign-title::before,
+.campaign-title::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  width: 35px;
+  height: 22px;
+  background: #ff790d;
+  z-index: -1;
+}
+
+.campaign-title::before {
+  left: 12px;
+  transform: rotate(12deg);
+}
+
+.campaign-title::after {
+  right: 12px;
+  transform: rotate(-12deg);
+}
+
+.campaign-title h1 {
   margin: 0;
-  font-size: 25px;
+  font-size: clamp(24px, 6.5vw, 32px);
+  line-height: 1.25;
   font-weight: 900;
-  letter-spacing: -.5px;
+  letter-spacing: -.7px;
+  text-shadow: 0 2px 0 #b44d0b35;
 }
 
-.header p {
-  margin: 8px 0 0;
+.campaign-subtitle {
+  position: relative;
+  margin: -1px 13px 0;
+  padding: 13px 10px 14px;
+  background: #fff6e9;
+  border: 1px solid #f8d4a9;
+  border-radius: 0 0 28px 28px;
+  box-shadow: 0 4px 10px #9b54141a;
+  color: var(--brown);
   font-size: 13px;
-  opacity: .95;
+  line-height: 1.65;
+  font-weight: 600;
 }
 
-.content { padding: 20px 16px; }
+.campaign-subtitle strong {
+  color: var(--orange-dark);
+  font-weight: 900;
+}
+
+/* =========================
+   CLOSED NOTICE
+========================= */
+
+.closed-card {
+  position: relative;
+  z-index: 1;
+  margin: 26px 15px 25px;
+  padding: 24px 17px 25px;
+  text-align: center;
+  background: linear-gradient(150deg, #fffefd 0%, #fffaf4 100%);
+  border: 1px solid #f7dfc5;
+  border-radius: 27px;
+  box-shadow: 0 10px 24px #b45b1a13;
+}
+
+.lock-area {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lock-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe5c5 0%, #fff0df 70%);
+}
+
+.lock-halo::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 2px solid #ffffffb0;
+  border-radius: 50%;
+}
+
+.lock-rays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lock-rays span {
+  position: absolute;
+  width: 13px;
+  height: 37px;
+  border-radius: 10px;
+  background: #ffb51d;
+}
+
+.lock-rays span:nth-child(1) {
+  left: -7px;
+  top: 46px;
+  transform: rotate(-38deg);
+}
+
+.lock-rays span:nth-child(2) {
+  left: -17px;
+  top: 84px;
+  transform: rotate(-82deg);
+  height: 32px;
+}
+
+.lock-rays span:nth-child(3) {
+  right: -7px;
+  top: 46px;
+  transform: rotate(38deg);
+}
+
+.lock-rays span:nth-child(4) {
+  right: -17px;
+  top: 84px;
+  transform: rotate(82deg);
+  height: 32px;
+}
+
+/* Nút ổ khóa: không hiển thị gợi ý kiểm thử */
+.secret-lock {
+  position: relative;
+  z-index: 2;
+  width: 120px;
+  height: 130px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  outline: none;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.secret-lock:focus-visible {
+  outline: 3px solid #f47721;
+  outline-offset: 5px;
+  border-radius: 20px;
+}
+
+.secret-lock svg {
+  display: block;
+  width: 120px;
+  height: 130px;
+  overflow: visible;
+  filter: drop-shadow(0 7px 4px #71340e30);
+  transition: transform .12s ease;
+}
+
+.secret-lock:active svg {
+  transform: scale(.94);
+}
+
+.closed-title {
+  margin: 7px 0 0;
+  color: var(--brown);
+  font-size: clamp(27px, 7.4vw, 37px);
+  line-height: 1.25;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.title-underline {
+  width: 65%;
+  height: 8px;
+  margin: 10px auto 18px;
+  border-top: 5px solid var(--orange);
+  border-radius: 50%;
+  transform: rotate(-1deg);
+}
+
+.closed-description {
+  margin: 0 auto;
+  max-width: 430px;
+  color: #4b4743;
+  font-size: 14px;
+  line-height: 1.85;
+  font-weight: 500;
+}
+
+.closed-description strong {
+  color: var(--orange-dark);
+  font-weight: 900;
+}
+
+/* =========================
+   TIME PANEL
+========================= */
+
+.time-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  margin: 25px 0 22px;
+  padding: 18px 13px;
+  border-radius: 23px;
+  background: linear-gradient(110deg, #ffead1, #fff0dc);
+}
+
+.clock-icon {
+  width: 57px;
+  height: 57px;
+  flex-shrink: 0;
+  color: var(--orange);
+}
+
+.time-divider {
+  width: 2px;
+  height: 58px;
+  flex-shrink: 0;
+  background: #bd5b16;
+  border-radius: 2px;
+}
+
+.time-copy {
+  text-align: left;
+}
+
+.time-label {
+  color: #57483d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.time-value {
+  margin-top: 3px;
+  color: var(--orange-dark);
+  font-size: clamp(25px, 7vw, 34px);
+  line-height: 1.2;
+  font-weight: 900;
+  letter-spacing: -.8px;
+}
+
+.thank-you {
+  margin: 25px 0 0;
+  color: #633015;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.thank-you span {
+  display: inline-block;
+  margin-left: 5px;
+  color: var(--orange);
+  font-size: 27px;
+  font-style: normal;
+  vertical-align: middle;
+}
+
+.thank-underline {
+  width: 48%;
+  height: 9px;
+  margin: 5px auto 0;
+  border-top: 5px solid var(--orange);
+  border-radius: 50%;
+}
+
+/* =========================
+   DECORATIVE FOOTER
+========================= */
+
+.footer-waves {
+  position: relative;
+  height: 72px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.footer-waves svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================
+   ORDER FORM
+========================= */
+
+#orderScreen {
+  display: none;
+  position: relative;
+  z-index: 1;
+}
+
+.content {
+  padding: 23px 17px 25px;
+}
 
 .section-title {
-  margin: 0 0 14px;
-  font-size: 17px;
-  font-weight: 800;
+  margin: 0 0 15px;
+  color: var(--brown);
+  font-size: 18px;
+  font-weight: 900;
 }
 
-.field { margin-bottom: 16px; }
+.field {
+  margin-bottom: 16px;
+}
 
 .field label {
   display: block;
   margin-bottom: 7px;
+  color: #4b3528;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .field input {
   display: block;
   width: 100%;
-  height: 46px;
-  padding: 0 13px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  height: 49px;
+  padding: 0 14px;
+  border: 1px solid #f0d9c3;
+  border-radius: 12px;
   outline: none;
-  background: #fff;
+  background: #fffdfa;
   color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  transition: border .15s, box-shadow .15s;
 }
 
 .field input:focus {
   border-color: var(--orange);
-  box-shadow: 0 0 0 3px #f477211a;
+  box-shadow: 0 0 0 3px #f477211c;
 }
 
 .field input[readonly] {
-  background: #fafafa;
-  color: #555;
+  background: #fff5e9;
+  color: #76543c;
 }
 
 .info-note {
-  margin: -5px 0 18px;
-  padding: 11px 12px;
-  border-radius: 9px;
-  background: var(--cream);
-  color: #87502b;
+  margin: -3px 0 18px;
+  padding: 12px 13px;
+  border-radius: 12px;
+  background: #fff0dc;
+  color: #80512f;
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.65;
 }
 
 .divider {
   height: 1px;
-  margin: 22px 0;
-  background: var(--line);
+  margin: 23px 0;
+  background: #f0dfcf;
 }
 
 .product-row {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 0;
-  border-bottom: 1px solid #f1f1f1;
+  padding: 13px 0;
+  border-bottom: 1px solid #f3e8de;
 }
 
 .product-thumb {
-  width: 65px;
-  height: 65px;
+  width: 68px;
+  height: 68px;
   flex-shrink: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   object-fit: cover;
-  background: #f5f5f5;
+  background: #f7eee5;
 }
 
 .product-info {
@@ -142,9 +559,10 @@ button { cursor: pointer; }
 }
 
 .product-name {
+  color: #432819;
   font-size: 13px;
   font-weight: 800;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .product-sub {
@@ -156,18 +574,18 @@ button { cursor: pointer; }
 .quantity {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
 }
 
 .qty-btn {
-  width: 31px;
-  height: 31px;
+  width: 33px;
+  height: 33px;
   border: 0;
-  border-radius: 8px;
-  background: #fff0e5;
+  border-radius: 10px;
+  background: #fff0df;
   color: var(--orange-dark);
-  font-size: 19px;
-  font-weight: 800;
+  font-size: 20px;
+  font-weight: 900;
 }
 
 .qty-btn:disabled {
@@ -176,10 +594,10 @@ button { cursor: pointer; }
 }
 
 .qty-number {
-  min-width: 17px;
+  min-width: 18px;
   text-align: center;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .remove-btn {
@@ -190,19 +608,20 @@ button { cursor: pointer; }
   background: none;
   color: #b64b3d;
   font-size: 11px;
+  font-weight: 600;
 }
 
 .add-product-btn {
   display: block;
   width: 100%;
   margin-top: 14px;
-  padding: 13px;
-  border: 1.5px dashed #f3a36e;
-  border-radius: 10px;
-  background: #fffaf6;
+  padding: 14px;
+  border: 1.5px dashed #efa56e;
+  border-radius: 12px;
+  background: #fff8f0;
   color: var(--orange-dark);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .add-product-btn:disabled {
@@ -211,13 +630,19 @@ button { cursor: pointer; }
 }
 
 .quantity-summary {
-  margin-top: 13px;
+  margin-top: 14px;
   text-align: right;
-  color: #666;
+  color: #766b63;
   font-size: 12px;
 }
 
-.quantity-summary strong { color: var(--orange-dark); }
+.quantity-summary strong {
+  color: var(--orange-dark);
+}
+
+/* =========================
+   BOTTOM BAR
+========================= */
 
 .bottom-bar {
   position: fixed;
@@ -228,20 +653,21 @@ button { cursor: pointer; }
   max-width: 520px;
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
-  border-top: 1px solid #eee;
-  background: #ffffffed;
-  backdrop-filter: blur(8px);
+  border-top: 1px solid #f0dfcf;
+  background: #fffaf4ed;
+  backdrop-filter: blur(10px);
 }
 
 .submit-btn {
   width: 100%;
-  height: 49px;
+  height: 51px;
   border: 0;
-  border-radius: 11px;
-  background: var(--orange);
+  border-radius: 13px;
+  background: linear-gradient(100deg, #ff941f, #f47721 60%, #ef650e);
   color: white;
   font-size: 15px;
   font-weight: 900;
+  box-shadow: 0 5px 12px #e66b1e35;
 }
 
 .submit-btn:disabled {
@@ -249,7 +675,10 @@ button { cursor: pointer; }
   cursor: not-allowed;
 }
 
-/* Product picker */
+/* =========================
+   MODALS
+========================= */
+
 .modal-backdrop {
   position: fixed;
   z-index: 20;
@@ -257,11 +686,13 @@ button { cursor: pointer; }
   display: none;
   align-items: flex-end;
   justify-content: center;
-  padding: 15px;
-  background: #0008;
+  padding: 12px;
+  background: #24160e80;
 }
 
-.modal-backdrop.show { display: flex; }
+.modal-backdrop.show {
+  display: flex;
+}
 
 .modal {
   width: 100%;
@@ -269,14 +700,21 @@ button { cursor: pointer; }
   max-height: 88vh;
   overflow-y: auto;
   padding: 19px;
-  border-radius: 18px;
-  background: white;
+  border-radius: 21px 21px 16px 16px;
+  background: #fffdf9;
+  box-shadow: 0 12px 40px #0002;
   animation: slideUp .2s ease;
 }
 
 @keyframes slideUp {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .modal-header {
@@ -288,16 +726,19 @@ button { cursor: pointer; }
 
 .modal-header h2 {
   margin: 0;
+  color: var(--brown);
   font-size: 18px;
+  font-weight: 900;
 }
 
 .close-btn {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border: 0;
   border-radius: 50%;
-  background: #f3f3f3;
-  font-size: 20px;
+  background: #f6eee6;
+  color: #60402d;
+  font-size: 21px;
 }
 
 .product-grid {
@@ -309,8 +750,8 @@ button { cursor: pointer; }
 .product-choice {
   overflow: hidden;
   padding: 0;
-  border: 1px solid #eee;
-  border-radius: 12px;
+  border: 1px solid #f0e4d8;
+  border-radius: 13px;
   background: white;
   text-align: left;
 }
@@ -325,19 +766,23 @@ button { cursor: pointer; }
   width: 100%;
   aspect-ratio: 1.45;
   object-fit: cover;
-  background: #f5f5f5;
+  background: #f7eee5;
 }
 
 .product-choice span {
   display: block;
-  min-height: 48px;
+  min-height: 49px;
   padding: 9px;
+  color: #492b1a;
   font-size: 12px;
   font-weight: 800;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
-/* Confirmation */
+/* =========================
+   CONFIRMATION
+========================= */
+
 .confirm-content {
   padding: 5px 0 10px;
   font-size: 13px;
@@ -348,11 +793,13 @@ button { cursor: pointer; }
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  padding: 7px 0;
-  border-bottom: 1px solid #f1f1f1;
+  padding: 8px 0;
+  border-bottom: 1px solid #f2e9e1;
 }
 
-.confirm-line strong { text-align: right; }
+.confirm-line strong {
+  text-align: right;
+}
 
 .confirm-actions {
   display: flex;
@@ -362,16 +809,16 @@ button { cursor: pointer; }
 
 .confirm-actions button {
   flex: 1;
-  min-height: 45px;
+  min-height: 46px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 11px;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .cancel-btn {
-  background: #f1f1f1;
-  color: #444;
+  background: #f1eee9;
+  color: #51483f;
 }
 
 .confirm-submit-btn {
@@ -387,86 +834,81 @@ button { cursor: pointer; }
 .status-message {
   display: none;
   margin-top: 13px;
-  padding: 11px;
-  border-radius: 9px;
+  padding: 12px;
+  border-radius: 10px;
   font-size: 12px;
-  line-height: 1.5;
-}
-
-.status-message.show { display: block; }
-.status-message.error { background: #fff0ee; color: #a72c24; }
-.status-message.success { background: #eaf7ee; color: #216d3d; }
-
-/* Closed gate */
-.gate-screen {
-  display: none;
-  min-height: 75vh;
-  padding: 65px 25px 35px;
-  text-align: center;
-}
-
-.gate-screen.show { display: block; }
-
-.gate-icon {
-  display: inline-flex;
-  width: 76px;
-  height: 76px;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-  border-radius: 50%;
-  background: #fff0e5;
-  font-size: 34px;
-}
-
-.gate-screen h2 {
-  margin: 0 0 10px;
-  font-size: 22px;
-}
-
-.gate-screen p {
-  color: #666;
-  font-size: 14px;
   line-height: 1.6;
 }
 
-.gate-test-area {
-  margin-top: 45px;
-  padding: 16px;
-  border: 1px dashed #e8c7ad;
-  border-radius: 12px;
-  background: #fffaf6;
+.status-message.show {
+  display: block;
 }
 
-.gate-unlock-btn {
-  min-width: 125px;
-  min-height: 45px;
-  padding: 10px 18px;
-  border: 0;
-  border-radius: 10px;
-  background: #333;
-  color: white;
-  font-size: 13px;
-  font-weight: 800;
-  touch-action: manipulation;
+.status-message.error {
+  background: #fff0ee;
+  color: #a72c24;
 }
 
-.gate-test-hint {
-  min-height: 18px;
-  margin-top: 10px;
-  color: #777;
-  font-size: 11px;
+.status-message.success {
+  background: #eaf7ee;
+  color: #216d3d;
 }
 
-.test-unlocked {
-  margin-top: 10px;
-  color: var(--green);
-  font-size: 12px;
-  font-weight: 800;
-}
+/* =========================
+   RESPONSIVE
+========================= */
 
 @media (min-width: 600px) {
-  .modal-backdrop { align-items: center; }
+  .page {
+    box-shadow: 0 0 35px #7d421512;
+  }
+
+  .modal-backdrop {
+    align-items: center;
+  }
+
+  .closed-card {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand-name {
+    font-size: 33px;
+  }
+
+  .campaign-title h1 {
+    font-size: 24px;
+  }
+
+  .closed-card {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .closed-title {
+    font-size: 27px;
+  }
+
+  .closed-description {
+    font-size: 13px;
+  }
+
+  .time-panel {
+    gap: 11px;
+  }
+
+  .time-value {
+    font-size: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
 }
 </style>
 </head>
@@ -475,11 +917,172 @@ button { cursor: pointer; }
 
 <div class="page">
 
-  <header class="header">
-    <h1>BỮA SÁNG SIÊU TỐC</h1>
-    <p>Đặt trước hôm nay · Nhận bánh sáng mai<br>Áp dụng tại chi nhánh Tascus Food 69 Khương Trung</p>
+  <!-- HEADER -->
+  <header class="brand-header">
+
+    <svg class="brand-decoration left" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M15 43 Q50 10 85 43 Q50 76 15 43Z"/>
+      <path d="M15 43 Q50 62 85 43"/>
+      <path d="M25 32 Q50 18 75 32"/>
+      <path d="M25 55 Q50 72 75 55"/>
+    </svg>
+
+    <svg class="brand-decoration right" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M28 27 H75 L68 82 Q50 92 33 82Z"/>
+      <path d="M45 27 V13 Q45 5 55 5 H70"/>
+      <path d="M34 44 H70"/>
+      <circle cx="51" cy="60" r="7"/>
+    </svg>
+
+    <h1 class="brand-name">Tascus Food</h1>
+    <div class="brand-tagline">Good Food · Good Mood</div>
   </header>
 
+  <!-- CLOSED SCREEN -->
+  <section class="closed-screen" id="gateScreen">
+
+    <div class="campaign">
+      <div class="campaign-title">
+        <h1>BỮA SÁNG SIÊU TỐC</h1>
+      </div>
+
+      <div class="campaign-subtitle">
+        Đặt trước hôm nay · Nhận bánh sáng mai<br>
+        Áp dụng tại chi nhánh Tascus Food
+        <strong>69 Khương Trung</strong>
+      </div>
+    </div>
+
+    <div class="closed-card">
+
+      <div class="lock-area">
+        <div class="lock-halo"></div>
+
+        <div class="lock-rays" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <!-- Chạm bí mật 10 lần để mở khóa kiểm thử -->
+        <button
+          class="secret-lock"
+          id="gateUnlockTrigger"
+          type="button"
+          aria-label="Ổ khóa"
+          title="Ổ khóa">
+
+          <svg viewBox="0 0 120 130" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="shackle" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#777777"/>
+                <stop offset=".35" stop-color="#eeeeee"/>
+                <stop offset=".65" stop-color="#777777"/>
+                <stop offset="1" stop-color="#333333"/>
+              </linearGradient>
+
+              <linearGradient id="lockBody" x1="0" y1="0" x2=".8" y2="1">
+                <stop offset="0" stop-color="#ffd34b"/>
+                <stop offset=".6" stop-color="#ffb91d"/>
+                <stop offset="1" stop-color="#ff9414"/>
+              </linearGradient>
+            </defs>
+
+            <path
+              d="M34 58 V36 C34 15 45 5 60 5 C75 5 86 15 86 36 V58"
+              fill="none"
+              stroke="#48200f"
+              stroke-width="15"
+              stroke-linecap="round"/>
+
+            <path
+              d="M34 58 V36 C34 15 45 5 60 5 C75 5 86 15 86 36 V58"
+              fill="none"
+              stroke="url(#shackle)"
+              stroke-width="10"
+              stroke-linecap="round"/>
+
+            <path
+              d="M40 55 V36 C40 21 48 13 60 13 C72 13 80 21 80 36 V55"
+              fill="none"
+              stroke="#fff"
+              stroke-width="3"
+              opacity=".7"
+              stroke-linecap="round"/>
+
+            <rect
+              x="13" y="48" width="94" height="74" rx="19"
+              fill="#542511"/>
+
+            <rect
+              x="17" y="51" width="86" height="67" rx="16"
+              fill="url(#lockBody)"
+              stroke="#8e4210"
+              stroke-width="2"/>
+
+            <path
+              d="M27 63 Q30 57 39 57 H82"
+              fill="none"
+              stroke="#fff0a0"
+              stroke-width="5"
+              stroke-linecap="round"
+              opacity=".8"/>
+
+            <circle cx="60" cy="83" r="10" fill="#4b230f"/>
+
+            <path
+              d="M54 89 H66 L64 104 Q60 109 56 104Z"
+              fill="#4b230f"/>
+          </svg>
+        </button>
+      </div>
+
+      <h2 class="closed-title">Hiện chưa nhận đơn</h2>
+      <div class="title-underline"></div>
+
+      <p class="closed-description">
+        Hệ thống nhận đơn từ <strong>18:00</strong> đến trước
+        <strong>03:00</strong>.<br>
+        Vui lòng quay lại trong khung giờ nhận đơn.
+      </p>
+
+      <div class="time-panel">
+        <svg class="clock-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="25" stroke="currentColor" stroke-width="5"/>
+          <path d="M32 15 V32 L44 41" stroke="currentColor"
+                stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="time-divider"></div>
+
+        <div class="time-copy">
+          <div class="time-label">Thời gian nhận đơn:</div>
+          <div class="time-value">18:00 – 03:00</div>
+        </div>
+      </div>
+
+      <div class="thank-you">
+        Cảm ơn bạn đã quan tâm! <span>♡</span>
+      </div>
+      <div class="thank-underline"></div>
+
+    </div>
+
+    <div class="footer-waves" aria-hidden="true">
+      <svg viewBox="0 0 520 90" preserveAspectRatio="none">
+        <path d="M0 25 C90 0 150 70 255 46 C355 22 420 5 520 25 V90 H0Z"
+              fill="#ffd49f"/>
+        <path d="M0 47 C95 12 160 84 270 58 C380 30 445 22 520 45 V90 H0Z"
+              fill="#ff981d"/>
+        <path d="M0 67 C105 32 165 98 290 70 C390 48 450 44 520 61 V90 H0Z"
+              fill="#f47721"/>
+      </svg>
+    </div>
+
+  </section>
+
+  <!-- ORDER SCREEN -->
   <main id="orderScreen">
     <div class="content">
 
@@ -505,7 +1108,7 @@ button { cursor: pointer; }
       </div>
 
       <div class="field">
-        <label>Ngày nhận bánh</label>
+        <label for="pickupDate">Ngày nhận bánh</label>
         <input id="pickupDate" type="text" readonly>
       </div>
 
@@ -532,39 +1135,17 @@ button { cursor: pointer; }
     </div>
   </main>
 
-  <section class="gate-screen" id="gateScreen">
-    <div class="gate-icon">🔒</div>
-    <h2>Hiện chưa nhận đơn</h2>
-    <p id="gateMessage">
-      Hệ thống nhận đơn từ 18:00 đến trước 03:00.
-    </p>
-
-    <div class="gate-test-area">
-      <div style="font-size:12px;font-weight:800;margin-bottom:12px">
-        KHU VỰC KIỂM THỬ
-      </div>
-
-      <button class="gate-unlock-btn" id="gateUnlockTrigger"
-              type="button">
-        🔓 MỞ KHÓA
-      </button>
-
-      <div class="gate-test-hint" id="gateTestHint">
-        Chạm nút 10 lần để mở khóa kiểm thử.
-      </div>
-    </div>
-  </section>
-
 </div>
 
-<div class="bottom-bar" id="bottomBar">
+<!-- BOTTOM BAR -->
+<div class="bottom-bar" id="bottomBar" style="display:none">
   <button class="submit-btn" id="submitOrderBtn"
           type="button" onclick="prepareOrder()">
     ĐẶT &amp; XÁC NHẬN BÁNH
   </button>
 </div>
 
-<!-- Product picker -->
+<!-- PRODUCT PICKER -->
 <div class="modal-backdrop" id="productModal"
      onclick="backdropClose(event, 'productModal')">
   <div class="modal">
@@ -577,7 +1158,7 @@ button { cursor: pointer; }
   </div>
 </div>
 
-<!-- Confirmation -->
+<!-- CONFIRMATION -->
 <div class="modal-backdrop" id="confirmModal">
   <div class="modal">
     <div class="modal-header">
@@ -601,7 +1182,7 @@ button { cursor: pointer; }
   </div>
 </div>
 
-<!-- Apps Script response receiver -->
+<!-- APPS SCRIPT RESPONSE RECEIVER -->
 <iframe name="tascusResponseFrame" id="tascusResponseFrame"
         style="display:none"></iframe>
 
@@ -687,7 +1268,11 @@ function vietnamTimeParts() {
   const hour = Number(parts.find(p => p.type === "hour").value);
   const minute = Number(parts.find(p => p.type === "minute").value);
 
-  return { hour, minute, totalMinutes: hour * 60 + minute };
+  return {
+    hour,
+    minute,
+    totalMinutes: hour * 60 + minute
+  };
 }
 
 function getVietnamDateParts() {
@@ -738,7 +1323,9 @@ function getPickupDate() {
 }
 
 function getTotalQuantity() {
-  return groups.reduce((sum, group) => sum + (group.quantity || 0), 0);
+  return groups.reduce(
+    (sum, group) => sum + (group.quantity || 0), 0
+  );
 }
 
 function isTestUnlocked() {
@@ -770,21 +1357,19 @@ function updateOrderGate() {
   const bottomBar = document.getElementById("bottomBar");
 
   orderScreen.style.display = gateOpen ? "block" : "none";
-  gateScreen.classList.toggle("show", !gateOpen);
+  gateScreen.style.display = gateOpen ? "none" : "block";
   bottomBar.style.display = gateOpen ? "block" : "none";
-
-  if (!gateOpen) {
-    document.getElementById("gateMessage").textContent =
-      "Hệ thống nhận đơn từ 18:00 đến trước 03:00. " +
-      "Vui lòng quay lại trong khung giờ nhận đơn.";
-  }
 
   updatePickupDate();
 }
 
 
 /* =========================================================
-   MỞ KHÓA KIỂM THỬ: 10 LẦN CHẠM
+   MỞ KHÓA KIỂM THỬ BÍ MẬT
+   Chạm ổ khóa 10 lần.
+   Khoảng cách giữa hai lần chạm không quá 3 giây.
+   Mở khóa trong 30 phút.
+   Không hiển thị bộ đếm hay thông báo kiểm thử.
 ========================================================= */
 
 function handleGateLockTap() {
@@ -792,7 +1377,6 @@ function handleGateLockTap() {
 
   const now = Date.now();
 
-  // Nếu ngắt quãng quá 3 giây thì đếm lại từ đầu.
   if (now - lastUnlockTap > 3000) {
     unlockTapCount = 0;
   }
@@ -800,23 +1384,14 @@ function handleGateLockTap() {
   lastUnlockTap = now;
   unlockTapCount++;
 
-  const remaining = TEST_UNLOCK_TAPS - unlockTapCount;
+  if (unlockTapCount >= TEST_UNLOCK_TAPS) {
+    unlockTapCount = 0;
+    lastUnlockTap = 0;
 
-  const hint = document.getElementById("gateTestHint");
+    testUnlockUntil = Date.now() + TEST_UNLOCK_DURATION;
 
-  if (remaining > 0) {
-    hint.textContent = "Đã chạm " + unlockTapCount +
-      "/10 lần. Còn " + remaining + " lần.";
-    return;
+    updateOrderGate();
   }
-
-  unlockTapCount = 0;
-  testUnlockUntil = Date.now() + TEST_UNLOCK_DURATION;
-
-  hint.innerHTML =
-    '<span class="test-unlocked">Đã mở khóa kiểm thử trong 30 phút.</span>';
-
-  updateOrderGate();
 }
 
 document.getElementById("gateUnlockTrigger")
@@ -841,7 +1416,8 @@ function buildProductGrid() {
   const grid = document.getElementById("productGrid");
 
   grid.innerHTML = MENU.map(product => {
-    const disabled = getTotalQuantity() >= MAX_TOTAL_QUANTITY;
+    const disabled =
+      getTotalQuantity() >= MAX_TOTAL_QUANTITY;
 
     return `
       <button class="product-choice"
@@ -861,10 +1437,14 @@ function renderProducts() {
   const list = document.getElementById("productList");
 
   list.innerHTML = groups.map((group, index) => {
-    const product = MENU.find(item => item.id === group.productId);
+    const product = MENU.find(
+      item => item.id === group.productId
+    );
+
     if (!product) return "";
 
     const total = getTotalQuantity();
+
     const canIncrease =
       group.quantity < MAX_QUANTITY_PER_ROW &&
       total < MAX_TOTAL_QUANTITY;
@@ -880,9 +1460,11 @@ function renderProducts() {
           <div class="product-name">
             ${escapeHTML(product.name)}
           </div>
+
           <div class="product-sub">
             Số lượng: ${group.quantity}
           </div>
+
           <button class="remove-btn" type="button"
                   onclick="removeGroup(${index})">
             Xóa món
@@ -951,7 +1533,10 @@ function changeQuantity(index, amount) {
     return;
   }
 
-  if (amount > 0 && getTotalQuantity() >= MAX_TOTAL_QUANTITY) {
+  if (
+    amount > 0 &&
+    getTotalQuantity() >= MAX_TOTAL_QUANTITY
+  ) {
     alert("Tổng số lượng đơn hàng không được vượt quá 4 phần.");
     return;
   }
@@ -988,7 +1573,10 @@ function backdropClose(event, modalId) {
 }
 
 function selectProduct(productId) {
-  const product = MENU.find(item => item.id === productId);
+  const product = MENU.find(
+    item => item.id === productId
+  );
+
   if (!product) return;
 
   if (getTotalQuantity() >= MAX_TOTAL_QUANTITY) {
@@ -1019,7 +1607,8 @@ function selectProduct(productId) {
 ========================================================= */
 
 function validatePickupTime() {
-  const value = document.getElementById("pickupTime").value;
+  const value =
+    document.getElementById("pickupTime").value;
 
   if (!value) {
     alert("Vui lòng chọn thời gian nhận bánh.");
@@ -1069,9 +1658,14 @@ function prepareOrder() {
     return;
   }
 
-  if (groups.length > MAX_PRODUCT_ROWS ||
-      groups.some(group => group.quantity > MAX_QUANTITY_PER_ROW) ||
-      getTotalQuantity() > MAX_TOTAL_QUANTITY) {
+  if (
+    groups.length > MAX_PRODUCT_ROWS ||
+    groups.some(group =>
+      group.quantity > MAX_QUANTITY_PER_ROW ||
+      group.quantity < 1
+    ) ||
+    getTotalQuantity() > MAX_TOTAL_QUANTITY
+  ) {
     alert("Thông tin số lượng món không hợp lệ.");
     return;
   }
@@ -1096,11 +1690,14 @@ function prepareOrder() {
 
   renderConfirmation();
 
-  document.getElementById("orderStatus").className = "status-message";
+  document.getElementById("orderStatus").className =
+    "status-message";
+
   document.getElementById("orderStatus").textContent = "";
 
   document.getElementById("confirmSubmitBtn").disabled = false;
-  document.getElementById("confirmSubmitBtn").textContent = "XÁC NHẬN ĐẶT";
+  document.getElementById("confirmSubmitBtn").textContent =
+    "XÁC NHẬN ĐẶT";
 
   document.getElementById("confirmModal").classList.add("show");
 }
@@ -1143,7 +1740,9 @@ function renderConfirmation() {
       <strong>${escapeHTML(orderPayload.pickupTime)}</strong>
     </div>
 
-    <div style="margin-top:14px;font-weight:800">Chi tiết đơn hàng</div>
+    <div style="margin-top:14px;font-weight:800">
+      Chi tiết đơn hàng
+    </div>
 
     ${itemsHTML}
 
@@ -1158,13 +1757,13 @@ function renderConfirmation() {
 
 function closeConfirmModal() {
   if (pendingRequestId) return;
+
   document.getElementById("confirmModal").classList.remove("show");
 }
 
 
 /* =========================================================
    GỬI ĐƠN ĐẾN GOOGLE APPS SCRIPT
-   Sử dụng form POST + iframe để tránh vấn đề CORS.
 ========================================================= */
 
 function confirmOrder() {
@@ -1175,21 +1774,24 @@ function confirmOrder() {
     return;
   }
 
-  const button = document.getElementById("confirmSubmitBtn");
-  const status = document.getElementById("orderStatus");
+  const button =
+    document.getElementById("confirmSubmitBtn");
+
+  const status =
+    document.getElementById("orderStatus");
 
   button.disabled = true;
   button.textContent = "ĐANG GỬI ĐƠN...";
 
   status.className = "status-message show";
-  status.textContent = "Đang gửi đơn hàng đến cửa hàng. Vui lòng chờ...";
+  status.textContent =
+    "Đang gửi đơn hàng đến cửa hàng. Vui lòng chờ...";
 
   const requestId = orderPayload.orderId;
   pendingRequestId = requestId;
 
-  const iframe = document.getElementById("tascusResponseFrame");
-
   const form = document.createElement("form");
+
   form.method = "POST";
   form.action = API_URL;
   form.target = "tascusResponseFrame";
@@ -1197,6 +1799,7 @@ function confirmOrder() {
   form.style.display = "none";
 
   const payloadInput = document.createElement("input");
+
   payloadInput.type = "hidden";
   payloadInput.name = "payload";
   payloadInput.value = JSON.stringify({
@@ -1211,6 +1814,7 @@ function confirmOrder() {
     if (pendingRequestId !== requestId) return;
 
     pendingRequestId = null;
+
     button.disabled = false;
     button.textContent = "THỬ GỬI LẠI";
 
@@ -1231,16 +1835,15 @@ function confirmOrder() {
 
 /* =========================================================
    NHẬN PHẢN HỒI TỪ APPS SCRIPT
+   Không lọc event.source vì Apps Script có iframe trung gian.
 ========================================================= */
 
 window.addEventListener("message", function(event) {
   const data = event.data;
 
-  // Chỉ nhận thông điệp đúng định dạng.
   if (!data || typeof data !== "object") return;
   if (data.type !== "TASCUS_ORDER_RESULT") return;
 
-  // Chỉ xử lý phản hồi của đơn đang chờ.
   if (!pendingRequestId) return;
   if (data.requestId !== pendingRequestId) return;
 
@@ -1248,8 +1851,11 @@ window.addEventListener("message", function(event) {
   requestTimeout = null;
   pendingRequestId = null;
 
-  const button = document.getElementById("confirmSubmitBtn");
-  const status = document.getElementById("orderStatus");
+  const button =
+    document.getElementById("confirmSubmitBtn");
+
+  const status =
+    document.getElementById("orderStatus");
 
   if (data.success === true) {
     button.disabled = true;
@@ -1286,6 +1892,7 @@ window.addEventListener("message", function(event) {
       "Máy chủ không thể xử lý đơn hàng. Vui lòng thử lại.";
   }
 });
+
 
 /* =========================================================
    KHỞI TẠO
