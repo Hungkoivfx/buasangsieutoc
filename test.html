@@ -81,7 +81,7 @@ button{cursor:pointer}
 .product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .product-choice{overflow:hidden;padding:0;border:1px solid #f0e4d8;border-radius:13px;background:#fff;text-align:left}
 .product-choice:disabled{opacity:.4;cursor:not-allowed}
-.product-choice img{display:block;width:100%;aspect-ratio:1.45;object-fit:cover;background:#f7eee5}
+.product-choice img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#f7eee5}
 .product-choice span{display:block;min-height:49px;padding:9px;color:#492b1a;font-size:12px;font-weight:800;line-height:1.4}
 .confirm-content{padding:5px 0 10px;font-size:13px;line-height:1.6}
 .confirm-line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #f2e9e1}
@@ -189,11 +189,14 @@ const TEST_UNLOCK_TAPS = 10;
 const TEST_UNLOCK_DURATION = 30 * 60 * 1000;
 
 const MENU = [
-  { id: "bo-tieu-den", name: "Bánh mì bò tiêu đen", image: "images/banh-mi-bo-tieu-den.jpg" },
-  { id: "heo-xa-xiu", name: "Bánh mì heo xá xíu", image: "images/banh-mi-heo-xa-xiu.jpg" },
-  { id: "sandwich-xuc-xich", name: "Sandwich phô mai xúc xích", image: "images/sandwich-pho-mai-xuc-xich.jpg" },
-  { id: "sandwich-jambon", name: "Sandwich jambon phô mai", image: "images/sandwich-jambon-pho-mai.jpg" },
-  { id: "my-y", name: "Mỳ Ý", image: "images/my-y.jpg" }
+  { id: "bo-tieu-den", name: "Bánh mì bò tiêu đen", image: "images/BANHMYBOSOTTIEUDEN.png" },
+  { id: "banh-mi-bo-pho-mai", name: "Bánh mì bò phô mai", image: "images/BANHMYBOPHOMAI.png" },
+  { id: "heo-xa-xiu", name: "Bánh mì heo xá xíu", image: "images/BANHMYHEOXAXIU.png" },
+  { id: "burger-bo-kem-nam", name: "Burger bò sốt kem nấm", image: "images/BURGERBOSOTKEMNAM.png" },
+  { id: "burger-bo-pho-mai", name: "Burger bò sốt phô mai", image: "images/BURGERBOSOTPHOMAI_.png" },
+  { id: "sandwich-xuc-xich", name: "Sandwich phô mai xúc xích", image: "images/SANDWICHPHOMAIXUCXICH.png" },
+  { id: "sandwich-jambon", name: "Sandwich jambon phô mai", image: "images/SANDWICHPHOMAIJAMBONG.png" },
+  { id: "my-y", name: "Mỳ Ý", image: "images/MYY.png" }
 ];
 
 let groups = [];
