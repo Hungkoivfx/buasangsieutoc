@@ -1234,22 +1234,24 @@ function confirmOrder() {
 ========================================================= */
 
 window.addEventListener("message", function(event) {
-  const iframe = document.getElementById("tascusResponseFrame");
-
-  if (event.source !== iframe.contentWindow) return;
-
   const data = event.data;
 
-  if (!data || data.type !== "TASCUS_ORDER_RESULT") return;
-  if (!pendingRequestId || data.requestId !== pendingRequestId) return;
+  // Chỉ nhận thông điệp đúng định dạng.
+  if (!data || typeof data !== "object") return;
+  if (data.type !== "TASCUS_ORDER_RESULT") return;
+
+  // Chỉ xử lý phản hồi của đơn đang chờ.
+  if (!pendingRequestId) return;
+  if (data.requestId !== pendingRequestId) return;
 
   clearTimeout(requestTimeout);
+  requestTimeout = null;
   pendingRequestId = null;
 
   const button = document.getElementById("confirmSubmitBtn");
   const status = document.getElementById("orderStatus");
 
-  if (data.success) {
+  if (data.success === true) {
     button.disabled = true;
     button.textContent = "ĐÃ GỬI ĐƠN";
 
@@ -1280,10 +1282,10 @@ window.addEventListener("message", function(event) {
 
     status.className = "status-message show error";
     status.textContent =
-      data.message || "Máy chủ không thể xử lý đơn hàng. Vui lòng thử lại.";
+      data.message ||
+      "Máy chủ không thể xử lý đơn hàng. Vui lòng thử lại.";
   }
 });
-
 
 /* =========================================================
    KHỞI TẠO
