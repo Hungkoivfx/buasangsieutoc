@@ -496,6 +496,13 @@ function closeConfirmModal() {
   document.getElementById("confirmModal").classList.remove("show");
 }
 
+function createTraceId() {
+  const now = new Date();
+  const stamp = now.toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
+  const random = Math.random().toString(36).slice(2, 7).toUpperCase();
+  return "TRC-" + stamp + "-" + random;
+}
+
 function confirmOrder() {
   if (!orderPayload || pendingRequestId) return;
   if (!isOrderAccessAllowed()) {
@@ -510,6 +517,7 @@ function confirmOrder() {
   status.textContent = "Đang gửi đơn hàng đến cửa hàng. Vui lòng chờ...";
 
   const requestId = orderPayload.orderId;
+  const traceId = createTraceId();
   pendingRequestId = requestId;
 
   const form = document.createElement("form");
@@ -521,7 +529,7 @@ function confirmOrder() {
   const payloadInput = document.createElement("input");
   payloadInput.type = "hidden";
   payloadInput.name = "payload";
-  payloadInput.value = JSON.stringify({ ...orderPayload, requestId });
+  payloadInput.value = JSON.stringify({ ...orderPayload, requestId, traceId });
   form.appendChild(payloadInput);
   document.body.appendChild(form);
 
@@ -529,9 +537,9 @@ function confirmOrder() {
     if (pendingRequestId !== requestId) return;
     pendingRequestId = null;
     button.disabled = false;
-    button.textContent = "THỬ GỬI LẠI";
+    button.textContent = "KIỂM TRA / GỬI LẠI";
     status.className = "status-message show error";
-    status.textContent = "Chưa nhận được phản hồi từ máy chủ. Đơn chưa được xác nhận trên giao diện. Ông có thể thử gửi lại. Mã đơn: " + requestId;
+    status.textContent = "Chưa nhận được phản hồi từ máy chủ. Chưa thể xác định đơn đã được lưu hay chưa. Vui lòng liên hệ cửa hàng trước khi gửi lại. Mã lỗi: E009 · Mã đơn: " + requestId + " · Mã truy vết: " + traceId;
     form.remove();
   }, 30000);
 
@@ -553,13 +561,18 @@ window.addEventListener("message", function(event) {
 
   const button = document.getElementById("confirmSubmitBtn");
   const status = document.getElementById("orderStatus");
+  const diagnostic = [
+    data.errorCode ? "Mã lỗi: " + data.errorCode : "",
+    data.stage ? "Công đoạn: " + data.stage : "",
+    data.traceId ? "Mã truy vết: " + data.traceId : ""
+  ].filter(Boolean).join(" · ");
 
   if (data.success === true) {
     button.disabled = true;
     button.textContent = "ĐÃ GỬI ĐƠN";
     status.className = "status-message show success";
     status.textContent = "Đặt hàng thành công! Mã đơn: " + (data.orderId || orderPayload.orderId) +
-      ". Cửa hàng đã nhận được thông tin đơn hàng.";
+      (data.notified === false ? ". Đơn đã được lưu, nhưng cửa hàng chưa nhận được thông báo Zalo. " : ". Cửa hàng đã nhận được thông tin đơn hàng. ") + diagnostic;
     setTimeout(() => {
       document.getElementById("confirmModal").classList.remove("show");
       groups = [];
@@ -574,7 +587,8 @@ window.addEventListener("message", function(event) {
     button.disabled = false;
     button.textContent = "THỬ GỬI LẠI";
     status.className = "status-message show error";
-    status.textContent = data.message || "Máy chủ không thể xử lý đơn hàng. Vui lòng thử lại.";
+    status.textContent = (data.message || "Máy chủ không thể xử lý đơn hàng.") +
+      (diagnostic ? " · " + diagnostic : "");
   }
 });
 
