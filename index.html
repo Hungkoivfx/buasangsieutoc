@@ -112,6 +112,17 @@ button{cursor:pointer}
   align-items: center;
   justify-content: center;
 }
+
+.success-popup-backdrop{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(20,24,28,.58)}
+.success-popup-backdrop.show{display:flex}
+.success-popup{width:min(100%,390px);background:#fff;border-radius:22px;padding:28px 24px 22px;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.24);animation:successPopupIn .2s ease-out}
+.success-popup-icon{width:66px;height:66px;margin:0 auto 15px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e8f7ed;color:#239653;font-size:38px;font-weight:800}
+.success-popup h2{margin:0 0 9px;color:#20252b;font-size:22px;font-weight:850}
+.success-popup p{margin:0;color:#59616b;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.success-popup .success-order-id{margin-top:10px;color:#303943;font-size:13px;font-weight:700}
+.success-popup button{width:100%;height:48px;margin-top:22px;border:0;border-radius:12px;background:var(--orange,#f58220);color:#fff;font-size:16px;font-weight:850;cursor:pointer}
+@keyframes successPopupIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
 </style>
 </head>
 <body>
@@ -189,6 +200,16 @@ button{cursor:pointer}
       <button class="cancel-btn" type="button" onclick="closeConfirmModal()">QUAY LẠI</button>
       <button class="confirm-submit-btn" id="confirmSubmitBtn" type="button" onclick="confirmOrder()">XÁC NHẬN ĐẶT</button>
     </div>
+  </div>
+</div>
+
+<div class="success-popup-backdrop" id="successPopup" role="dialog" aria-modal="true" aria-labelledby="successPopupTitle">
+  <div class="success-popup">
+    <div class="success-popup-icon" aria-hidden="true">✓</div>
+    <h2 id="successPopupTitle">Đặt hàng thành công!</h2>
+    <p>Đơn hàng của bạn đã được ghi nhận. Vui lòng đến Tascus Food Khương Trung đúng thời gian đã chọn để nhận món.</p>
+    <div class="success-order-id" id="successOrderId"></div>
+    <button type="button" onclick="closeSuccessPopup()">OKAY</button>
   </div>
 </div>
 
@@ -496,6 +517,17 @@ function closeConfirmModal() {
   document.getElementById("confirmModal").classList.remove("show");
 }
 
+function closeSuccessPopup() {
+  document.getElementById("successPopup").classList.remove("show");
+  groups = [];
+  orderPayload = null;
+  document.getElementById("customerName").value = "";
+  document.getElementById("customerPhone").value = "";
+  document.getElementById("pickupTime").value = "07:00";
+  renderProducts();
+  updatePickupDate();
+}
+
 function createTraceId() {
   const now = new Date();
   const stamp = now.toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
@@ -571,18 +603,10 @@ window.addEventListener("message", function(event) {
     button.disabled = true;
     button.textContent = "ĐÃ GỬI ĐƠN";
     status.className = "status-message show success";
-    status.textContent = "Đặt hàng thành công! Mã đơn: " + (data.orderId || orderPayload.orderId) +
-      (data.notified === false ? ". Đơn đã được lưu, nhưng cửa hàng chưa nhận được thông báo Zalo. " : ". Cửa hàng đã nhận được thông tin đơn hàng. ") + diagnostic;
-    setTimeout(() => {
-      document.getElementById("confirmModal").classList.remove("show");
-      groups = [];
-      orderPayload = null;
-      document.getElementById("customerName").value = "";
-      document.getElementById("customerPhone").value = "";
-      document.getElementById("pickupTime").value = "07:00";
-      renderProducts();
-      updatePickupDate();
-    }, 2500);
+    status.textContent = "Đặt hàng thành công!";
+    document.getElementById("successOrderId").textContent = "Mã đơn: " + (data.orderId || orderPayload.orderId);
+    document.getElementById("confirmModal").classList.remove("show");
+    document.getElementById("successPopup").classList.add("show");
   } else {
     button.disabled = false;
     button.textContent = "THỬ GỬI LẠI";
